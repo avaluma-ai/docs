@@ -126,17 +126,33 @@ Changes to a persona apply to **all presentations** that use it. The editor show
 </ParamField>
 
 <ParamField path="Directions" type="Text, optional">
-  Instructions for the flow, focus and tone of the talk, up to 10,000 characters. The avatar follows them when presenting and answering, for example: “Start by asking which topic the audience wants to hear. Speak casually in short sentences.” If the audience should be able to choose a topic, say which slide is the topic map and which slides belong to each topic: “Slide 3 is the topic map: art = slides 4–9, culture = slides 10–15.” Slides are counted in the order of the presentation. If the order changes, update the numbers. With **Insert from file** you take the text from a `.txt` or `.md` file, such as a run sheet you wrote with an AI. The directions are kept when you upload a new file.
+  Instructions for the flow, focus and tone of the talk, up to 10,000 characters. The avatar follows them when presenting and answering, for example: “Start by asking which topic the audience wants to hear. Speak casually in short sentences.” If the audience should be able to choose a topic, it's best to add the topics under [Topics](#topics). You can also name the slides here: “Slide 3 is the topic map: art = slides 4–9, culture = slides 10–15.” Slides are counted in the order of the presentation. If the order changes, update the numbers. With **Insert from file** you take the text from a `.txt` or `.md` file, such as a run sheet you wrote with an AI. The directions are kept when you upload a new file.
 </ParamField>
+
+## Topics
+
+Under **Topics**, right below the directions, you set which slides belong to which topic. Viewers can then hear one topic at a time by naming it or clicking it. The avatar presents exactly these slides and then asks which topic comes next. The section appears once the presentation is **Ready**.
+
+1. Click **Add topic** and enter a title and the first and last slide. You can add up to 30 topics, and each slide can only belong to one. Viewers see the titles.
+2. If you like, choose a **Topic map**. The avatar shows this slide again after each topic.
+3. Click **Save**. The topics apply from the next conversation. If the presentation page is already open, it needs to be reloaded.
+
+If your PowerPoint file has sections, you can use them as a starting point with **Use PowerPoint sections**, as long as their slides can be matched clearly. Hidden slides don't count. The sections only apply once you've saved them. For presentations uploaded before December 1, 2026, upload the file once more first. PDF, PPT and ODP files don't offer this.
+
+For the slides and the topic map, these settings apply even if the directions say something else. Without topics, the avatar works them out itself or uses what the directions say.
+
+<Warning>
+  If you upload a new file with a different number of slides, the avatar won't use the topics until you've checked and saved them. If the number is the same, they still apply. In that case, check that the slides are still right, because a changed order isn't detected.
+</Warning>
 
 ## What viewers see
 
 Viewers open the link and click **Start presentation**. The browser asks for the microphone. The avatar greets them and presents slide by slide. Viewers can:
 
 - **interrupt and ask questions** at any time – the avatar jumps to the relevant slide if needed and then continues,
-- **hear just one topic** (“Just tell me about the technology”) – the avatar presents only the matching slides, returns to the overview or topic slide afterwards and asks which topic comes next. It works out which slides belong to a topic from their content; a direction such as “Slide 3 is the topic map: art = slides 4–9, culture = slides 10–15” makes it unambiguous,
+- **hear just one topic** (“Just tell me about the technology”) – the avatar presents only the matching slides, returns to the overview or topic slide afterwards and asks which topic comes next. It works out which slides belong to a topic from their content; saved [topics](#topics) or a direction such as “Slide 3 is the topic map: art = slides 4–9, culture = slides 10–15” make it unambiguous,
 - **continue or go back** – “Continue” picks up the presentation where it stopped, even after a jump to another slide. “Back to where we were” returns to the previous place. If viewers switch to another topic midway, the avatar can offer the unfinished topic again afterwards. When asked “What have you shown me so far?”, it sums up the conversation so far. This only applies to the current conversation,
-- **navigate themselves** (arrow keys, clicking the left/right edge of the slide or the thumbnails) – the avatar follows. **All slides** (grid icon below the slide) jumps straight to any slide,
+- **navigate themselves** (arrow keys, clicking the left/right edge of the slide or the thumbnails) – the avatar follows. **All slides** (grid icon below the slide) jumps straight to any slide. If there are saved topics, the slides are grouped by topic. During a conversation, **Present topic** starts a topic from the beginning, even while the avatar is speaking. Without a conversation, **Go to topic** opens its first slide,
 - adjust the **volume** of the avatar and videos in steps with the speaker icon below the slide (up to 200 % on computers, up to 100 % on Android phones),
 - show the whole page full screen with **Present fullscreen**,
 - **switch the language** by simply speaking English or German, or by asking for it.
