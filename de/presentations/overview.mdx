@@ -126,17 +126,33 @@ Die **Persona** legt fest, wer die Präsentation vorträgt. Sie wird gespeichert
 </ParamField>
 
 <ParamField path="Regieanweisungen" type="Text, optional">
-  Vorgaben für Ablauf, Schwerpunkte und Ton des Vortrags, bis 10.000 Zeichen. Der Avatar hält sich beim Vortragen und Antworten daran, zum Beispiel: „Frage zu Beginn, welches Thema das Publikum hören möchte. Sprich locker und in kurzen Sätzen.“ Soll das Publikum ein Thema auswählen können, schreib dazu, welche Folie die Themenkarte ist und welche Folien zu welchem Thema gehören: „Folie 3 ist die Themenkarte: Kunst = Folien 4–9, Kultur = Folien 10–15.“ Gezählt wird nach der Reihenfolge in der Präsentation. Ändert sie sich, passe die Nummern an. Mit **Aus Datei einfügen** übernimmst du den Text aus einer `.txt`- oder `.md`-Datei, etwa einen Ablaufplan, den du mit einer KI geschrieben hast. Die Regieanweisungen bleiben erhalten, wenn du eine neue Datei hochlädst.
+  Vorgaben für Ablauf, Schwerpunkte und Ton des Vortrags, bis 10.000 Zeichen. Der Avatar hält sich beim Vortragen und Antworten daran, zum Beispiel: „Frage zu Beginn, welches Thema das Publikum hören möchte. Sprich locker und in kurzen Sätzen.“ Soll das Publikum ein Thema auswählen können, leg die Themen am besten unter [Themen](#themen) an. Du kannst die Folien auch hier nennen: „Folie 3 ist die Themenkarte: Kunst = Folien 4–9, Kultur = Folien 10–15.“ Gezählt wird nach der Reihenfolge in der Präsentation. Ändert sie sich, passe die Nummern an. Mit **Aus Datei einfügen** übernimmst du den Text aus einer `.txt`- oder `.md`-Datei, etwa einen Ablaufplan, den du mit einer KI geschrieben hast. Die Regieanweisungen bleiben erhalten, wenn du eine neue Datei hochlädst.
 </ParamField>
+
+## Themen
+
+Unter **Themen**, direkt unter den Regieanweisungen, legst du fest, welche Folien zu welchem Thema gehören. Zuschauer können dann einzelne Themen hören: Sie nennen eins oder klicken es an. Der Avatar trägt genau diese Folien vor und fragt danach nach dem nächsten Thema. Der Bereich erscheint, sobald die Präsentation **Bereit** ist.
+
+1. Klicke auf **Thema hinzufügen** und gib einen Titel sowie die erste und letzte Folie ein. Möglich sind bis zu 30 Themen, jede Folie kann nur zu einem gehören. Zuschauer sehen die Titel.
+2. Wähle auf Wunsch eine **Themenkarte**. Diese Folie zeigt der Avatar nach jedem Thema wieder.
+3. Klicke auf **Speichern**. Die Themen gelten ab dem nächsten Gespräch. Ist die Seite der Präsentation schon offen, muss sie neu geladen werden.
+
+Enthält deine PowerPoint-Datei Abschnitte, kannst du sie mit **Aus PowerPoint übernehmen** als Vorlage verwenden, wenn sich ihre Folien eindeutig zuordnen lassen. Ausgeblendete Folien zählen nicht mit. Die Abschnitte gelten erst, wenn du sie gespeichert hast. Bei Präsentationen, die du vor dem 1. Dezember 2026 hochgeladen hast, lade die Datei dafür einmal neu hoch. Bei PDF, PPT und ODP gibt es keine Vorlage.
+
+Für die Folien und die Themenkarte gelten diese Angaben auch dann, wenn die Regieanweisungen etwas anderes sagen. Ohne Themen erkennt der Avatar sie selbst oder nutzt die Angaben in den Regieanweisungen.
+
+<Warning>
+  Lädst du eine neue Datei mit einer anderen Zahl an Folien hoch, nutzt der Avatar die Themen erst wieder, wenn du sie geprüft und gespeichert hast. Bei gleicher Folienzahl gelten sie weiter. Prüfe dann, ob die Folien noch stimmen, denn eine geänderte Reihenfolge wird nicht erkannt.
+</Warning>
 
 ## Was Zuschauer sehen
 
 Zuschauer öffnen den Link und klicken auf **Präsentation starten**. Der Browser fragt nach dem Mikrofon. Der Avatar begrüßt sie und trägt die Präsentation Folie für Folie vor. Zuschauer können:
 
 - den Avatar jederzeit **unterbrechen und Fragen stellen** – er springt bei Bedarf zur passenden Folie und setzt den Vortrag danach fort,
-- **nur ein Thema hören** („Erzähl mir nur etwas zur Technik“) – der Avatar trägt nur die passenden Folien vor, kehrt danach zur Übersichts- oder Themenfolie zurück und fragt nach dem nächsten Thema. Welche Folien zu welchem Thema gehören, erkennt er aus den Inhalten; eindeutig wird es mit einer Regieanweisung wie „Folie 3 ist die Themenkarte: Kunst = Folien 4–9, Kultur = Folien 10–15“,
+- **nur ein Thema hören** („Erzähl mir nur etwas zur Technik“) – der Avatar trägt nur die passenden Folien vor, kehrt danach zur Übersichts- oder Themenfolie zurück und fragt nach dem nächsten Thema. Welche Folien zu welchem Thema gehören, erkennt er aus den Inhalten; eindeutig wird es mit gespeicherten [Themen](#themen) oder mit einer Regieanweisung wie „Folie 3 ist die Themenkarte: Kunst = Folien 4–9, Kultur = Folien 10–15“,
 - **weitermachen oder zurückgehen** – „Weiter“ setzt den Vortrag an der letzten Stelle fort, auch nach einem Sprung auf eine andere Folie. „Zurück, wo wir waren“ führt zur vorherigen Stelle. Wechseln Zuschauer mitten in einem Thema zu einem anderen, kann der Avatar das angefangene Thema danach wieder anbieten. Auf die Frage „Was hast du mir schon gezeigt?“ fasst er den bisherigen Verlauf zusammen. Das gilt nur für das laufende Gespräch,
-- **selbst blättern** (Pfeiltasten, Klick auf den linken/rechten Folienrand oder die Vorschaubilder) – der Avatar folgt. Über **Alle Folien** (Raster-Symbol unter der Folie) springen sie direkt zu jeder Folie,
+- **selbst blättern** (Pfeiltasten, Klick auf den linken/rechten Folienrand oder die Vorschaubilder) – der Avatar folgt. Über **Alle Folien** (Raster-Symbol unter der Folie) springen sie direkt zu jeder Folie. Gibt es gespeicherte Themen, sind die Folien danach gruppiert. Im Gespräch startet **Thema vortragen** ein Thema von vorn, auch wenn der Avatar gerade spricht. Ohne Gespräch öffnet **Zum Thema** die erste Folie,
 - die **Lautstärke** von Avatar und Videos über das Lautsprecher-Symbol unter der Folie in Stufen anpassen (am Computer bis 200 %, auf Android-Handys bis 100 %),
 - mit **Präsentation im Vollbild** die ganze Seite bildschirmfüllend anzeigen,
 - die **Sprache wechseln**, indem sie einfach Englisch bzw. Deutsch sprechen oder darum bitten.
