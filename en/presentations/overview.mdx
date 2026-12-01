@@ -126,7 +126,7 @@ Changes to a persona apply to **all presentations** that use it. The editor show
 </ParamField>
 
 <ParamField path="Directions" type="Text, optional">
-  Instructions for the flow, focus and tone of the talk, up to 10,000 characters. The avatar follows them when presenting and answering, for example: “Start with the topic map and ask which topic the audience wants to hear. Speak casually in short sentences.” With **Insert from file** you take the text from a `.txt` or `.md` file, such as a run sheet you wrote with an AI. The directions are kept when you upload a new file.
+  Instructions for the flow, focus and tone of the talk, up to 10,000 characters. The avatar follows them when presenting and answering, for example: “Start by asking which topic the audience wants to hear. Speak casually in short sentences.” If the audience should be able to choose a topic, say which slide is the topic map and which slides belong to each topic: “Slide 3 is the topic map: art = slides 4–9, culture = slides 10–15.” Slides are counted in the order of the presentation. If the order changes, update the numbers. With **Insert from file** you take the text from a `.txt` or `.md` file, such as a run sheet you wrote with an AI. The directions are kept when you upload a new file.
 </ParamField>
 
 ## What viewers see
@@ -148,6 +148,8 @@ The text scrolls along. Viewers who scroll up can read back at their own pace; *
 With **Text language** above the text, viewers can read the whole conversation in one language: German, English, French, Spanish, Portuguese, Polish or Italian. **Original** shows the text as it was spoken. All text of the current conversation so far is translated, including what appears under **You**. Sentences that haven't been translated yet are pale. The selection only changes the text, not the language the avatar speaks, and the browser remembers it.
 
 New translations are only available during the conversation and up to a limit per conversation. After that, finished translations stay and everything else appears in the original. A message shows why nothing more is translated. After **Reconnect**, only new text is translated. The text above the divider stays in the original unless it was already translated or the same sentence comes up again in the new conversation. Automatic translations can contain mistakes.
+
+If a slide's image can't be loaded, the page tries twice more on its own. If that doesn't help, a message with **Try again** or **Reload page** appears. A conversation keeps running, only reloading the page ends it.
 
 If the connection drops briefly, the page restores it automatically, and the conversation usually continues. If the connection to the avatar is lost completely, a message appears. The microphone is then off. **Reconnect** starts a new conversation on the current slide. The previous text stays above the **Reconnected** divider, but the avatar no longer knows what was discussed before.
 
