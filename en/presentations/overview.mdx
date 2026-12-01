@@ -145,10 +145,18 @@ Viewers open the link and click **Start presentation**. The browser asks for the
 
 The text scrolls along. Viewers who scroll up can read back at their own pace; **Jump to latest** returns to the end. After ending the conversation, the text stays until a new one starts or the page is reloaded.
 
+With **Text language** above the text, viewers can read the whole conversation in one language: German, English, French, Spanish, Portuguese, Polish or Italian. **Original** shows the text as it was spoken. All text of the current conversation so far is translated, including what appears under **You**. Sentences that haven't been translated yet are pale. The selection only changes the text, not the language the avatar speaks, and the browser remembers it.
+
+New translations are only available during the conversation and up to a limit per conversation. After that, finished translations stay and everything else appears in the original. A message shows why nothing more is translated. After **Reconnect**, only new text is translated. The text above the divider stays in the original unless it was already translated or the same sentence comes up again in the new conversation. Automatic translations can contain mistakes.
+
 If the connection drops briefly, the page restores it automatically, and the conversation usually continues. If the connection to the avatar is lost completely, a message appears. The microphone is then off. **Reconnect** starts a new conversation on the current slide. The previous text stays above the **Reconnected** divider, but the avatar no longer knows what was discussed before.
 
 <Note>
   If you share your screen during a demo, everyone also sees the questions asked in the text.
+</Note>
+
+<Note>
+  For the translation, Avaluma sends the sentences and some of the text before them from the current conversation to OpenAI, but only if a text language is selected. This includes what was recognized from viewers. Avaluma doesn't store the translations permanently.
 </Note>
 
 The avatar announces embedded videos, plays them and summarizes them afterwards. While a video plays, the microphone is muted. When viewers ask where something is explained in a video, the avatar jumps to that point and plays it. The left/right arrow keys and Page Up/Down change slides even when an embedded video is selected. In the browser's full-screen view, the keys control the video. YouTube and Vimeo videos keep their own keys.
