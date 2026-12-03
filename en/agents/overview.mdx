@@ -101,6 +101,7 @@ Open an agent to adjust its configuration at any time. Common settings include:
 | **Language** | Default conversation and UI language. |
 | **Embedding** | Whether the agent may be embedded via `<iframe>`, and on which origins. |
 | **Kiosk** | Standalone fullscreen page for displays (kiosk). Available for every agent; you find the URL and QR code in the **Deployment** section. |
+| **Link to the agent** | The direct link to copy, in the **Deployment** section. With **Show chat when opened** ticked (the default) the conversation starts with the chat open below the avatar; without the tick the link gets `?chat=closed`. See [Share and embed](#share-and-embed). |
 | **Logo** | Up to four logos at the top of the agent page (`/agent/AGENT_ID`) and in the [kiosk](/en/agents/kiosk#logo): one is centered, several sit side by side. Upload them in the **Deployment** section: PNG or WebP, ideally with a transparent background, max. 2 MB each. Size **Small**, **Medium** or **Large** per logo, order via the arrows, make a color transparent; optionally all logos in black and white. Takes effect immediately. |
 | **Background knowledge** | PDFs and imported websites whose content the agent uses as knowledge — see [Knowledge & tools](/en/agents/knowledge-tools). |
 | **Web search** | Whether the agent may look things up on the internet during a conversation — see [Web search](/en/agents/knowledge-tools#web-search). |
@@ -202,6 +203,14 @@ Each agent is reachable at a hosted URL based on its Agent ID:
 ```text
 https://avaluma.ai/agent/AGENT_ID
 ```
+
+On this page the avatar sits at the top, with the chat below it showing the conversation and a field for typing. The chat is open at the start, as soon as the avatar is there. With `?chat=closed` only the avatar starts; the chat can then be opened with the chat icon:
+
+```text
+https://avaluma.ai/agent/AGENT_ID?chat=closed
+```
+
+The dashboard builds the matching link in the **Deployment** section under **Link to the agent**. `chat` does not apply to [embedding](/en/agents/embedding) or the [kiosk](/en/agents/kiosk).
 
 For troubleshooting, the direct link understands the same diagnostic parameters as [embedding](/en/agents/embedding) and the [kiosk](/en/agents/kiosk): `audiodebug`, `webaudio` and `speakerphone`.
 

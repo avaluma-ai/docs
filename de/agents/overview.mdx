@@ -103,6 +103,7 @@ die [Standardwerte](#standards-f%C3%BCr-neue-agenten).
 | **Sprache** | Standardsprache für Konversation und Oberfläche. |
 | **Einbettung** | Ob der Agent per `<iframe>` eingebettet werden darf — und auf welchen Origins. |
 | **Kiosk** | Eigenständige Vollbild-Seite für Displays (Kiosk). Für jeden Agenten verfügbar; URL und QR-Code findest du im Abschnitt **Bereitstellung**. |
+| **Link zum Agenten** | Der direkte Link zum Kopieren, im Abschnitt **Bereitstellung**. Mit dem Haken **Chat beim Öffnen anzeigen** (Standard) startet das Gespräch mit offenem Chat unter dem Avatar; ohne Haken bekommt der Link `?chat=closed`. Siehe [Teilen und einbetten](#teilen-und-einbetten). |
 | **Logo** | Bis zu vier Logos oben auf der Agentenseite (`/agent/AGENT_ID`) und im [Kiosk](/de/agents/kiosk#logo): eins mittig, mehrere nebeneinander. Hochladen im Abschnitt **Bereitstellung**: PNG oder WebP, am besten mit transparentem Hintergrund, je max. 2 MB. Pro Logo Größe **Klein**, **Mittel** oder **Groß**, Reihenfolge per Pfeilen, eine Farbe transparent machen; alle Logos auf Wunsch in Schwarz-Weiß. Wirkt sofort. |
 | **Hintergrundwissen** | PDFs und importierte Webseiten, deren Inhalt der Agent als Wissen nutzt — siehe [Wissen & Tools](/de/agents/knowledge-tools). |
 | **Websuche** | Ob der Agent während des Gesprächs im Internet nachschlagen darf — siehe [Websuche](/de/agents/knowledge-tools#websuche). |
@@ -207,6 +208,14 @@ Jeder Agent ist über eine gehostete URL anhand seiner Agent-ID erreichbar:
 ```text
 https://avaluma.ai/agent/AGENT_ID
 ```
+
+Auf dieser Seite steht der Avatar oben, darunter der Chat mit dem Gesprächsverlauf und einem Eingabefeld zum Tippen. Der Chat ist beim Start offen, sobald der Avatar da ist. Mit `?chat=closed` startet nur der Avatar, den Chat öffnet man dann über das Chat-Symbol:
+
+```text
+https://avaluma.ai/agent/AGENT_ID?chat=closed
+```
+
+Den passenden Link erzeugt das Dashboard im Abschnitt **Bereitstellung** unter **Link zum Agenten**. Für [Embedding](/de/agents/embedding) und [Kiosk](/de/agents/kiosk) gilt `chat` nicht.
 
 Für die Fehlersuche versteht der direkte Link dieselben Diagnose-Parameter wie [Embedding](/de/agents/embedding) und [Kiosk](/de/agents/kiosk): `audiodebug`, `webaudio` und `speakerphone`.
 
