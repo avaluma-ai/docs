@@ -103,7 +103,7 @@ die [Standardwerte](#standards-f%C3%BCr-neue-agenten).
 | **Sprache** | Standardsprache für Konversation und Oberfläche. |
 | **Einbettung** | Ob der Agent per `<iframe>` eingebettet werden darf — und auf welchen Origins. |
 | **Kiosk** | Eigenständige Vollbild-Seite für Displays (Kiosk). Für jeden Agenten verfügbar; URL und QR-Code findest du im Abschnitt **Bereitstellung**. |
-| **Link zum Agenten** | Der direkte Link zum Kopieren, im Abschnitt **Bereitstellung**. Mit dem Haken **Chat beim Öffnen anzeigen** (Standard) startet das Gespräch mit offenem Chat unter dem Avatar; ohne Haken bekommt der Link `?chat=closed`. Siehe [Teilen und einbetten](#teilen-und-einbetten). |
+| **Link zum Agenten** | Der direkte Link zum Kopieren, im Abschnitt **Bereitstellung**. Mit dem Haken **Chat beim Öffnen anzeigen** (Standard) startet das Gespräch mit offenem Chat unter dem Avatar; ohne Haken bekommt der Link `?chat=closed`. Die Oberfläche ist Englisch, mit der Sprache **Deutsch** bekommt der Link `lang=de`. Siehe [Teilen und einbetten](#teilen-und-einbetten). |
 | **Logo** | Bis zu vier Logos oben auf der Agentenseite (`/agent/AGENT_ID`) und im [Kiosk](/de/agents/kiosk#logo): eins mittig, mehrere nebeneinander. Hochladen im Abschnitt **Bereitstellung**: PNG oder WebP, am besten mit transparentem Hintergrund, je max. 2 MB. Pro Logo Größe **Klein**, **Mittel** oder **Groß**, Reihenfolge per Pfeilen, eine Farbe transparent machen; alle Logos auf Wunsch in Schwarz-Weiß. Wirkt sofort. |
 | **Hintergrundwissen** | PDFs und importierte Webseiten, deren Inhalt der Agent als Wissen nutzt — siehe [Wissen & Tools](/de/agents/knowledge-tools). |
 | **Websuche** | Ob der Agent während des Gesprächs im Internet nachschlagen darf — siehe [Websuche](/de/agents/knowledge-tools#websuche). |
@@ -215,7 +215,9 @@ Auf dieser Seite steht der Avatar oben, darunter der Chat mit dem Gesprächsverl
 https://avaluma.ai/agent/AGENT_ID?chat=closed
 ```
 
-Den passenden Link erzeugt das Dashboard im Abschnitt **Bereitstellung** unter **Link zum Agenten**. Für [Embedding](/de/agents/embedding) und [Kiosk](/de/agents/kiosk) gilt `chat` nicht.
+Die Oberfläche (Start-Button, Hinweise, Eingabefeld) ist Englisch. Mit `lang=de` erscheint sie auf Deutsch, zum Beispiel `https://avaluma.ai/agent/AGENT_ID?lang=de`. In welcher Sprache der Agent spricht, legt seine Konfiguration fest, nicht der Link.
+
+Den passenden Link erzeugt das Dashboard im Abschnitt **Bereitstellung** unter **Link zum Agenten**. Für [Embedding](/de/agents/embedding) und [Kiosk](/de/agents/kiosk) gilt `chat` nicht; `lang` gibt es dort auch, ebenfalls mit Englisch als Standard.
 
 Für die Fehlersuche versteht der direkte Link dieselben Diagnose-Parameter wie [Embedding](/de/agents/embedding) und [Kiosk](/de/agents/kiosk): `audiodebug`, `webaudio` und `speakerphone`.
 
