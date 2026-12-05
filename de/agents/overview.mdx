@@ -36,7 +36,7 @@ Einmal konfiguriert, hat ein Agent eine feste **Agent-ID** (eine UUID), mit der 
     Klicke auf **Neuer Agent** und gib ihm einen Namen. Sobald der Name steht, wird der Agent angelegt. Ab dann speichert der Editor jede Änderung automatisch. Wähle danach den gewünschten Avatar aus. Deine verfügbaren Avatare stammen aus den `.hvia`-Dateien, die mit deiner Lizenz ausgestellt wurden.
   </Step>
   <Step title="Stimme und Persona konfigurieren">
-    Wähle eine Stimme für die Sprachausgabe und schreibe die Anweisungen des Agenten (System-Prompt). Die Anweisungen bestimmen Ton, Wissen und Verhalten des Agenten während einer Konversation. Du kannst sie selbst ins Formular schreiben oder dich vom [Prompting Guide](#prompting-guide) führen lassen. Eine Standardstimme ist bereits vorausgewählt — eine Stimme muss gewählt sein, damit der Agent spricht.
+    Wähle eine Stimme für die Sprachausgabe und schreibe die Anweisungen des Agenten (System-Prompt). Die Anweisungen bestimmen Ton, Wissen und Verhalten des Agenten während einer Konversation. Du kannst sie selbst ins Formular schreiben oder dich vom [Guide](#guide) führen lassen. Eine Standardstimme ist bereits vorausgewählt — eine Stimme muss gewählt sein, damit der Agent spricht.
   </Step>
   <Step title="Testen">
     Klicke unten auf **Agent testen** und starte ein Testgespräch, um zu prüfen, ob der Avatar spricht und wie erwartet antwortet.
@@ -64,23 +64,33 @@ verlässt. Unten auf der Seite steht der Stand: **Speichert …** oder
 - Schlägt das Speichern fehl, etwa ohne Internetverbindung, steht der Fehler in
   der Fußleiste. Mit **Erneut versuchen** speicherst du noch einmal.
 
-### Prompting Guide
+### Guide
 
-Im Abschnitt **Prompting** steht das Formular für die Anweisungen mit den
-Feldern **Begrüßung**, **Identität**, **Ziel**, **Ausgabeformatierung**,
-**Richtlinien**, **Nutzerinformationen** und **Weitere Informationen**. Du
-kannst es selbst ausfüllen.
+Unten rechts im Editor startest du mit **Guide starten** ein Gespräch mit einem
+Avatar, der dich durch die ganze Seite führt. Denselben Knopf gibt es im
+Abschnitt **Prompting**. Dafür braucht der Browser Zugriff auf dein Mikrofon.
+Der Agent braucht vorher einen Namen.
 
-Darüber startest du mit **Prompting Guide starten** ein Gespräch mit einem
-Avatar, der dich durch die Anweisungen führt und das Formular für dich
-ausfüllt. Dafür braucht der Browser Zugriff auf dein Mikrofon.
-
-- Während des Gesprächs sind die Felder gesperrt. Du siehst live, was der Guide
-  einträgt: Ein geändertes Feld leuchtet kurz auf.
-- Mit **Prompting Guide beenden** beendest du das Gespräch. Danach kannst du
-  alle Felder wieder selbst bearbeiten.
-- Hochladen, Importieren und Löschen im **Hintergrundwissen** ist währenddessen
-  gesperrt.
+- Der Guide zeigt dir, worüber ihr sprecht: Er scrollt zum passenden Feld,
+  klappt Bereiche wie **Advanced** oder **Website-Einbettung** auf und hebt das Feld
+  kurz hervor.
+- Er setzt Einstellungen für dich, etwa Name, Avatar, Stimme, Sprache,
+  Websuche und die Optionen für Link, Einbettungs-Code und Kiosk. Der Editor
+  speichert sie wie deine eigenen Eingaben automatisch. Änderungen in
+  **Advanced** macht er nur nach Rückfrage.
+- Die Felder im Abschnitt **Prompting** (**Begrüßung**, **Identität**, **Ziel**,
+  **Ausgabeformatierung**, **Richtlinien**, **Nutzerinformationen**, **Weitere
+  Informationen**) schreibt er selbst. Sie sind während des Gesprächs gesperrt;
+  ein geändertes Feld leuchtet kurz auf.
+- Manches machst du immer selbst: die Einbettung freigeben und erlaubte
+  Domains eintragen, Logos und Dokumente hochladen, Webseiten importieren,
+  Tools anlegen und Löschen. Der Guide zeigt dir, wo das geht.
+- Werte aus **Metadaten** und **Tools** sieht der Guide nicht, nur die Namen.
+- Mit dem Strich in der Kopfleiste verkleinerst du den Guide, das Gespräch
+  läuft weiter. Mit dem Kreuz beendest du es. Danach kannst du alle Felder
+  wieder selbst bearbeiten.
+- Hochladen, Importieren und Löschen im **Hintergrundwissen** ist während des
+  Gesprächs gesperrt.
 
 ### Advanced
 

@@ -36,7 +36,7 @@ Once configured, an agent has a stable **Agent ID** (a UUID) that you use to sha
     Click **New agent** and give it a name. As soon as it has a name, the agent is created. From then on the editor saves every change automatically. Then select the avatar you want it to use. Your available avatars come from the `.hvia` files issued with your license.
   </Step>
   <Step title="Configure voice and persona">
-    Choose a voice for text-to-speech and write the agent's instructions (system prompt). The instructions define the agent's tone, knowledge, and behavior during a conversation. You can write them into the form yourself or let the [prompting guide](#prompting-guide) walk you through them. A default voice is already preselected — a voice must be selected for the agent to speak.
+    Choose a voice for text-to-speech and write the agent's instructions (system prompt). The instructions define the agent's tone, knowledge, and behavior during a conversation. You can write them into the form yourself or let the [guide](#guide) walk you through them. A default voice is already preselected — a voice must be selected for the agent to speak.
   </Step>
   <Step title="Test">
     Click **Test agent** at the bottom and start a test conversation to confirm the avatar speaks and responds as expected.
@@ -63,23 +63,32 @@ the bottom of the page shows the state: **Saving …** or **Saved**.
 - If saving fails, for example without an internet connection, the error
   appears in the bar. **Try again** saves once more.
 
-### Prompting guide
+### Guide
 
-The **Prompting** section holds the form for the instructions with the fields
-**Greeting**, **Identity**, **Goal**, **Output Formatting**, **Guardrails**,
-**User Information** and **Additional Information**. You can fill it in
-yourself.
+At the bottom right of the editor, **Start guide** starts a conversation with an
+avatar that walks you through the whole page. The same button is in the
+**Prompting** section. The browser needs access to your microphone for this.
+The agent needs a name first.
 
-Above it, **Start prompting guide** starts a conversation with an avatar that
-walks you through the instructions and fills in the form for you. The browser
-needs access to your microphone for this.
-
-- The fields are locked during the conversation. You can watch live what the
-  guide enters: a changed field lights up briefly.
-- **Stop prompting guide** ends the conversation. After that you can edit all
-  fields yourself again.
-- Uploading, importing and deleting in **Background knowledge** is locked in
-  the meantime.
+- The guide shows you what you are talking about: it scrolls to the field,
+  expands areas such as **Advanced** or **Website embedding** and briefly highlights
+  the field.
+- It sets settings for you, such as name, avatar, voice, language, web search
+  and the options for the link, the embed code and the kiosk. The editor saves
+  them automatically, just like your own input. It only changes **Advanced**
+  after asking you.
+- It writes the fields in the **Prompting** section (**Greeting**, **Identity**,
+  **Goal**, **Output Formatting**, **Guardrails**, **User Information**,
+  **Additional Information**) itself. They are locked during the conversation;
+  a changed field lights up briefly.
+- Some things you always do yourself: enabling embedding and entering allowed
+  domains, uploading logos and documents, importing websites, creating tools
+  and deleting. The guide shows you where to do this.
+- The guide does not see values in **Metadata** and **Tools**, only their names.
+- The dash in the header minimizes the guide, the conversation continues. The
+  cross ends it. After that you can edit all fields yourself again.
+- Uploading, importing and deleting in **Background knowledge** is locked
+  during the conversation.
 
 ### Advanced
 
