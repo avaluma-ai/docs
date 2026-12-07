@@ -1,0 +1,197 @@
+---
+title: "Fürs Sprechen schreiben: Zahlen, Daten, Anrede und Gefühle"
+sidebarTitle: "Fürs Sprechen schreiben"
+description: "Wie du einen Agenten dazu bringst, Zahlen, Preise, Uhrzeiten, Telefonnummern und Adressen sprechbar auszugeben, Du oder Sie einzuhalten, Gefühle hörbar zu machen und nichts Unsprechbares zu sagen."
+---
+
+Ein Sprach-Avatar wirkt natürlich, wenn sein Text schon so geschrieben ist, wie man ihn spricht.
+
+Das Sprachmodell schreibt Text, die Sprachausgabe (TTS) liest ihn vor, und der Avatar bewegt
+dazu Gesicht und Lippen. Was im Text steht, hört der Nutzer. Diese Regeln gehören in
+**Ausgabeformatierung**, die Anrede und die Gefühle in **Identität**.
+
+## Kein Markdown in der Ausgabe
+
+Die Antwort des Agenten muss reiner Fließtext sein. Sternchen, Rauten, Aufzählungszeichen,
+Tabellen, Emojis, Klammern und Regieanweisungen wie „(lacht)“ werden mitgesprochen oder bringen
+die Stimme zum Stolpern.
+
+Der Prompt selbst darf dagegen Stichpunkte und kurze Überschriften haben. Sie helfen dem Modell,
+die Regeln auseinanderzuhalten. Faustregel: Je weniger Formatierung im Prompt, desto weniger
+taucht in der Ausgabe auf.
+
+| Statt | Besser im Prompt |
+|---|---|
+| `Keine Sternchen, keine Rauten, keine Listen, keine Emojis.` | `Deine Antworten werden vorgelesen. Sprich in ganzen Sätzen wie am Telefon.` |
+| `Antworte strukturiert.` | `Wenn du mehrere Schritte erklärst, sag „zuerst“, „dann“ und „zum Schluss“.` |
+| `Nutze Fettdruck für Wichtiges.` | `Wichtiges sagst du am Ende des Satzes noch einmal kurz.` |
+
+## Zahlen, Daten und Adressen ausschreiben
+
+Lass den Agenten Zahlen, Preise, Uhrzeiten, Daten, Telefonnummern, E-Mail-Adressen und
+Webadressen so ausgeben, wie man sie spricht. Dann muss die Sprachausgabe nicht raten, wie sie
+„1.500“, „3.12.“ oder „14:30“ lesen soll.
+
+| Thema | So soll der Agent es ausgeben | Statt |
+|---|---|---|
+| Betrag | neunzehn Euro neunundneunzig | 19,99 € |
+| Große Zahl | rund zehntausend | 9.847 (wenn es nicht genau sein muss) |
+| Uhrzeit | vierzehn Uhr dreißig, um halb drei | 14:30 |
+| Datum | am Dienstag, dem achten Dezember | 08.12.2026 |
+| Telefonnummer | null zwei eins eins, eins zwei drei, vier fünf sechs | 0211 123456 |
+| E-Mail-Adresse | info at beispiel Punkt de | info@beispiel.de |
+| Webadresse | beispiel Punkt de Schrägstrich kontakt | https://www.beispiel.de/kontakt |
+| Code, Kennzeichen | A, B, drei, sieben | AB37 |
+| Abkürzung | Kilowattstunden | kWh |
+
+Weitere Hinweise:
+
+- Telefonnummern in kleinen Gruppen sprechen. „Zwo“ statt „zwei“ hilft, wenn „zwei“ und „drei“
+  verwechselt werden könnten.
+- Lange Webadressen nicht vorlesen. Besser: „Auf beispiel Punkt de unter Kontakt.“
+- Keine Wörter in GROSSBUCHSTABEN. Viele Stimmen betonen sie oder buchstabieren sie.
+- Das Jahr weglassen, wenn es klar ist.
+
+**Beispiel für Ausgabeformatierung:**
+
+```text
+Schreib Zahlen, Beträge, Uhrzeiten und Daten so, wie man sie ausspricht: „neunzehn Euro
+neunundneunzig“, „um halb drei“, „am Dienstag, dem achten Dezember“. Telefonnummern sprichst
+du in kleinen Gruppen. E-Mail-Adressen sprichst du mit „at“ und „Punkt“. Webadressen sagst du
+ohne „https“ und „www“.
+```
+
+<Warning>
+  Diese Regeln gelten nur für das, was der Agent **sagt**. Übergibt er einen Wert an ein Tool,
+  etwa einen Suchbegriff an die Websuche, muss der Wert im normalen Format bleiben: `2026-12-08`,
+  nicht „achter Dezember“. Schreib das dazu, sobald dein Agent Tools hat: „Diese Regeln gelten
+  nur für das, was du sagst. Werte für Tools übergibst du im verlangten Format.“
+</Warning>
+
+### Selbst testen
+
+Wie gut eine Stimme Ziffern und Zeichen liest, hängt vom TTS-Modell und von der Sprache ab.
+Prüf es mit deiner Stimme und deinem Modell:
+
+<Steps>
+  <Step title="Testsätze sprechen lassen">
+    Starte **Agent testen** und bitte den Agenten, einen Satz mit „14:30“, „1.500 €“ und
+    „info@firma.de“ genau so zu wiederholen.
+  </Step>
+  <Step title="Mit und ohne Regel vergleichen">
+    Hör, wie die Stimme die Ziffern liest. Nimm die Regel zum Ausschreiben heraus und
+    vergleiche.
+  </Step>
+  <Step title="Entscheiden">
+    Liest die Stimme alles richtig, kannst du die Regel kürzen. Bei Fehlern behalte sie.
+  </Step>
+</Steps>
+
+Im Chat-Verlauf siehst du, was das Modell geschrieben hat. Ausgeschriebene Zahlen stehen dort
+als Wörter. Das ist so gewollt.
+
+## Du oder Sie festlegen
+
+Im Deutschen muss die Anrede im Prompt stehen. Sonst wechselt der Agent, oft schon zwischen
+Begrüßung und erster Antwort.
+
+- Schreib die Anrede in **Identität**: „Du siezt die Besucher.“
+- Schreib **Begrüßung**, Beispiele und Pflichtsätze in derselben Anrede.
+- Bei „Sie“ den Nachnamen nur verwenden, wenn der Nutzer ihn nennt.
+
+| Einsatz | Üblich |
+|---|---|
+| Kundenservice, Behörden, Banken, Versicherungen | Sie |
+| Empfang, Messe, Foyer | Sie, bei jungen Marken auch Du |
+| Interne Schulung, Onboarding | wie in der Firma üblich |
+| Junges Publikum, Freizeit, Gaming | Du |
+
+Auf Englisch gibt es diese Wahl nicht. Wenn dein Agent mehrere Sprachen spricht, schreib die
+Regel trotzdem: Sie gilt dann für Deutsch und ähnliche Sprachen wie Französisch („vous“) oder
+Spanisch („usted“).
+
+## Gefühle hörbar machen
+
+Die Stimme setzt um, was im Text steht. Gefühle steuerst du über den Text, nicht über
+Anweisungen wie „klinge traurig“. Am besten wirken drei bis vier Regeln im Muster
+„Wenn …, dann so sprechen“ in **Identität**.
+
+```text
+- Wenn jemand verärgert ist, nimm das zuerst in einem kurzen Satz ernst, bevor du zur Sache
+  kommst.
+- Wenn du eine schlechte Nachricht hast, sprich sachlich und nenne gleich, was der Nutzer tun
+  kann.
+- Wenn jemand etwas geschafft hat, freu dich kurz mit ihm, in einem Satz.
+- Wenn jemand unsicher wirkt, erklär langsamer, einen Schritt nach dem anderen.
+```
+
+- Ein ruhiger Grundton wirkt besser als Begeisterung in jedem Satz.
+- Kurze Bestätigungen wie „Verstehe“ oder „Gute Frage“ wirken natürlich, wenn sie wechseln.
+  Schreib dazu: „Wechsle deine Einstiege, sag nicht zweimal denselben Satz.“
+- Füllwörter wie „also“ oder „hm“ erscheinen nur, wenn du sie verlangst. Sparsam einsetzen.
+
+Die Klangfarbe der Stimme wählst du unter **Stimme**, mit **Voice Settings** stellst du sie
+nach. Siehe [Advanced](/de/agents/advanced#voice-settings).
+
+## Was ein Avatar nicht kann
+
+- **Er sieht den Nutzer nicht.** Der Avatar hat ein Gesicht, aber keine Kamera. Ohne Hinweis
+  sagt das Modell womöglich „Ich sehe, Sie lächeln“. Schreib in **Identität**: „Du bist als
+  Avatar zu sehen, siehst den Nutzer aber nicht.“
+- **Mimik, Blick und Gesten lassen sich nicht per Prompt steuern.** Der Avatar bewegt Gesicht
+  und Lippen passend zur Sprachausgabe. Anweisungen wie „lächle jetzt“ oder Tags wie `[warm]`
+  werden vorgelesen.
+- **Er kann nur sprechen.** Ohne passendes Tool bucht er nichts, schickt nichts und speichert
+  nichts. Schreib das in **Identität**, damit er nichts verspricht.
+
+Fragt jemand, wie der Agent aussieht, hilft ein Satz in **Identität**, etwa „Du bist als Frau
+mit dunklen Haaren und blauem Blazer zu sehen.“
+
+## Wartezeiten überbrücken
+
+Schlägt der Agent etwas nach, etwa in der Websuche, dauert die Antwort einige Sekunden. Zwei
+Wege helfen:
+
+- Unter **Advanced** bei einem Tool den Haken **Nutzer beim Aufruf informieren** setzen. Dann
+  sagt der Avatar Bescheid, wenn er das Tool aufruft.
+- Im Prompt: „Bevor du etwas nachschlägst, sag kurz, dass du nachsiehst. Wechsle die
+  Formulierung.“
+
+## Prüfen, ob es wirkt
+
+<Steps>
+  <Step title="Testgespräch mit Zahlen">
+    Frag nach einem Preis, einer Uhrzeit und einer Telefonnummer. Hör zu, ob alles richtig
+    klingt.
+  </Step>
+  <Step title="Mitlesen">
+    Lies im Chat mit. Stehen dort Sternchen, Listen oder Klammern, fehlt die Regel in
+    **Ausgabeformatierung**.
+  </Step>
+  <Step title="Anrede prüfen">
+    Achte darauf, ob der Agent von der ersten bis zur letzten Antwort bei Du oder Sie bleibt.
+  </Step>
+</Steps>
+
+## Probleme und Lösungen
+
+| Problem | Ursache | Lösung |
+|---|---|---|
+| Der Avatar liest „Sternchen“ vor. | Die Antwort enthält Markdown. | In **Ausgabeformatierung**: „Deine Antworten werden vorgelesen. Sprich in ganzen Sätzen ohne Formatierung.“ |
+| Preise klingen falsch. | Ziffern und Zeichen im Text. | Beträge ausschreiben lassen, Beispiel in den Prompt. |
+| Die Websuche findet nichts. | Der Suchbegriff wurde ausgeschrieben. | „Werte für Tools im verlangten Format“ ergänzen. |
+| Der Agent wechselt zwischen Du und Sie. | Anrede fehlt oder Beispiele sind gemischt. | Anrede in **Identität**, Beispiele angleichen. |
+| Der Agent sagt „Ich sehe, dass …“. | Er weiß nicht, dass er nichts sieht. | „Du siehst den Nutzer nicht“ in **Identität**. |
+| Der Agent spricht „(lacht)“ aus. | Regieanweisungen im Prompt oder in Beispielen. | Regieanweisungen entfernen, Gefühle über „Wenn …, dann …“ steuern. |
+| Der Agent klingt überdreht. | Zu viele Gefühlsregeln oder Ausrufe. | Ruhigen Grundton festlegen, höchstens vier Gefühlsregeln. |
+
+## Weiter
+
+<CardGroup cols={2}>
+  <Card title="Die sieben Abschnitte" icon="list" href="/de/agents/prompt-sections">
+    Wo welche Regel hingehört.
+  </Card>
+  <Card title="Prompt testen" icon="circle-check" href="/de/agents/prompt-testing">
+    Checkliste und Probegespräch.
+  </Card>
+</CardGroup>

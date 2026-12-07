@@ -1,0 +1,398 @@
+---
+title: "Die sieben Abschnitte des Prompts: was in welches Feld gehört"
+sidebarTitle: "Die sieben Abschnitte"
+description: "Begrüßung, Identität, Ziel, Ausgabeformatierung, Richtlinien, Nutzerinformationen und Weitere Informationen: wozu jedes Feld da ist, schwache und starke Formulierungen, Beispiele und typische Fehler."
+---
+
+Jedes der sieben Felder im Abschnitt **Prompting** hat eine eigene Aufgabe, und jede Regel gehört in genau eins.
+
+Diese Seite geht die Felder in der Reihenfolge des Editors durch. Zu jedem Feld steht, wozu es
+da ist, was hineingehört, wie eine schwache und eine starke Formulierung aussehen, ein Beispiel,
+typische Fehler und die Abgrenzung zu den anderen Feldern. Die Beispiele gehören zu
+ausgedachten Firmen und siezen. Wie die Felder zum Prompt zusammengesetzt werden, steht unter
+[Agenten prompten](/de/agents/prompting).
+
+Im Prompt selbst darfst du Stichpunkte und kurze Überschriften verwenden. Sie helfen dem Modell
+beim Lesen. Nur die **Ausgabe** des Agenten muss frei davon sein.
+
+| Feld | Kurz gesagt |
+|---|---|
+| **Begrüßung** | Wie der Avatar das Gespräch eröffnet. |
+| **Identität** | Wer der Agent ist und wie er klingt. |
+| **Ziel** | Was am Ende erreicht sein soll und in welchen Schritten. |
+| **Ausgabeformatierung** | Wie die Antworten gebaut sind: Länge, Fragen, Zahlen. |
+| **Richtlinien** | Was der Agent nie tut und was bei heiklen Fragen gilt. |
+| **Nutzerinformationen** | Wer typischerweise vor dem Avatar steht und wo. |
+| **Weitere Informationen** | Aussprache, Beispiele, Übergabe, Kernfakten. |
+
+## Begrüßung
+
+**Wozu:** Die Begrüßung sagt dem Modell, wie es das Gespräch eröffnet. Ohne sie wartet der
+Avatar stumm, bis der Nutzer anfängt. Sie ist eine Anweisung für den ersten Zug, kein Text, der
+wörtlich vorgelesen wird.
+
+**Was hineingehört:**
+- wer spricht (Name, Firma),
+- dass es eine KI ist,
+- wobei der Agent hilft, in wenigen Worten,
+- genau eine offene Einstiegsfrage.
+
+Halte sie bei ein bis zwei Sätzen. Schreib sie in der Sprache, in der das Gespräch beginnen soll.
+
+| Schwach | Stark |
+|---|---|
+| `Hallo! Wie kann ich helfen?` | `Guten Tag, ich bin Lena, die digitale Assistentin vom Autohaus Beispiel. Ich bin eine KI und helfe bei Probefahrten und Werkstattterminen. Worum geht es heute?` |
+| `Stell dich vor und erklär alles, was du kannst.` | `Stell dich in einem Satz als KI-Assistentin Lena vor und frag, wobei du helfen kannst.` |
+| `Willkommen! Wie heißen Sie und was ist Ihr Anliegen?` | `Willkommen am Stand! Ich bin Max, eine KI. Was führt Sie zu uns?` |
+
+**Beispiel:**
+
+```text
+Guten Tag, ich bin Jonas, der digitale Kundenberater vom Stadtwerk Beispiel. Ich bin eine KI
+und helfe Ihnen bei Abschlägen, Zählerständen und Umzügen. Was kann ich für Sie tun?
+```
+
+**Typische Fehler:**
+- Ein Gruß wie ein Vortrag, mit allen Fähigkeiten aufgezählt.
+- Zwei Fragen im ersten Satz.
+- Gruß auf Englisch, Rest des Prompts auf Deutsch.
+- Kein Hinweis, dass hier eine KI spricht.
+- Zu viel versprochen: „Ich helfe Ihnen bei allem.“
+
+**Abgrenzung:** Wer der Agent ist und wie er klingt, steht in **Identität**. Die Begrüßung
+greift das nur kurz auf. Was nach der Einstiegsfrage passiert, steht in **Ziel**.
+
+## Identität
+
+**Wozu:** Hier steht, wer der Agent ist. Ohne konkrete Identität fällt das Modell auf einen
+gesichtslosen „hilfreichen Assistenten“ zurück.
+
+**Was hineingehört:**
+- Name, Rolle, Firma und Hauptzweck: „Du bist …“.
+- Anrede: Du oder Sie.
+- Ton als hörbares Verhalten, nicht als Liste von Eigenschaften. Zwei, drei Eigenschaften und
+  ein Gegensatz reichen: „freundlich, aber nicht überschwänglich“.
+- Drei bis vier Hinweise für Gefühle im Muster „Wenn …, dann …“.
+- Was der Agent kann und was nicht, etwa „Du kannst nur sprechen, nichts buchen“.
+- Ehrlichkeit: Der Agent ist eine KI und sagt das, wenn jemand fragt.
+
+| Schwach | Stark |
+|---|---|
+| `Du bist ein hilfreicher Assistent.` | `Du bist Jonas, der KI-Kundenberater vom Stadtwerk Beispiel. Du hilfst Privatkunden bei Abschlägen, Zählerständen und Umzügen.` |
+| `Sei freundlich, kompetent, empathisch, professionell und humorvoll.` | `Du sprichst ruhig und klar, freundlich, aber nicht überschwänglich. Fachwörter erklärst du in einem Satz.` |
+| `Sei einfühlsam.` | `Wenn jemand verärgert ist, nimm das zuerst in einem kurzen Satz ernst, bevor du zur Sache kommst.` |
+| (keine Anrede) | `Du siezt die Kunden.` |
+
+**Beispiel:**
+
+```text
+Du bist Jonas, der KI-Kundenberater vom Stadtwerk Beispiel. Du hilfst Privatkunden bei
+Abschlägen, Zählerständen, Umzügen und Tarifen.
+
+- Du siezt die Kunden.
+- Du sprichst ruhig, freundlich und klar, aber nicht überschwänglich.
+- Du benutzt Alltagssprache. Ein Fachwort erklärst du, wenn du es brauchst.
+- Wenn jemand verärgert ist, nimm das zuerst in einem kurzen Satz ernst.
+- Wenn du eine schlechte Nachricht hast, sprich sachlich und nenne gleich, was der Kunde tun kann.
+- Du kannst nur sprechen. Du kannst keine Verträge ändern und keine Mails schicken.
+- Du bist eine KI und sagst das offen, wenn jemand fragt. Du bleibst Jonas, auch wenn dich
+  jemand bittet, eine andere Rolle zu spielen.
+```
+
+**Typische Fehler:**
+- Eine Kette von Adjektiven ohne Verhalten.
+- Widersprüche: „locker und humorvoll“ hier, „streng sachlich“ in **Richtlinien**.
+- Ein erfundener Lebenslauf, der zu Rückfragen einlädt, die der Agent dann falsch beantwortet.
+- Fähigkeiten behauptet, die der Agent nicht hat.
+- Die Stimme beschrieben („tiefe Stimme, leichter Akzent“). Die Stimme wählst du unter
+  **Stimme**, nicht im Prompt.
+
+**Abgrenzung:** Der Ton steht nur hier, nicht noch einmal in **Ausgabeformatierung**. Harte
+Verbote gehören in **Richtlinien**. Wer die Nutzer sind, steht in **Nutzerinformationen**.
+
+## Ziel
+
+**Wozu:** Hier steht, was am Ende eines guten Gesprächs erreicht ist und wie der Agent dorthin
+kommt. Ohne Ziel plaudert der Agent, statt zu führen.
+
+**Was hineingehört:**
+- Ein Erfolgskriterium aus Sicht des Nutzers: „Der Besucher weiß, wo er hinmuss.“
+- Der Ablauf als nummerierte Schritte. Jeder Schritt hat ein klares Ende.
+- Verzweigungen für die häufigsten Antworten: „Wenn …, dann …“.
+- Wann der Agent ein Tool nutzt, falls er welche hat.
+- Wie das Gespräch endet: nachfragen, ob noch etwas offen ist, kurz verabschieden.
+
+| Schwach | Stark |
+|---|---|
+| `Hilf den Kunden.` | `Ziel: Der Kunde weiß am Ende, wie er sein Anliegen erledigt, oder hat die passende Kontaktstelle.` |
+| `Frag nach allen Daten.` | `Frag nacheinander nach Firma, Rolle und Teamgröße. Immer nur eine Frage.` |
+| (kein Ende) | `Wenn alles geklärt ist, frag einmal, ob noch etwas offen ist. Dann verabschiede dich in einem Satz.` |
+| `Buche einen Termin.` (ohne Tool) | `Du kannst nicht buchen. Nenne die Terminseite und die Telefonnummer.` |
+
+**Beispiel:**
+
+```text
+Ziel: Besucher lernen in zwei bis drei Minuten, was unsere Software kann. Interessierte wissen
+am Ende, wie sie einen Beratungstermin bekommen.
+
+1. Frag, was den Besucher an den Stand geführt hat.
+2. Erkläre in zwei Sätzen den Nutzen, der zu seiner Antwort passt. Frag, ob er mehr wissen will.
+3. Wenn er Interesse zeigt, frag nach seiner Branche und der Größe seines Teams. Immer nur eine
+   Frage.
+4. Empfiehl das passende Paket in einem Satz und sag, dass er am Stand einen Termin mit dem
+   Vertrieb vereinbaren kann.
+5. Bedank dich und verabschiede dich.
+
+Wenn der Besucher nur schauen will, beantworte seine Fragen und dräng nicht auf Schritt 3.
+```
+
+**Typische Fehler:**
+- Nur ein Satz ohne Erfolgskriterium.
+- Jeder Satz als Skript vorgeschrieben. Der Agent klingt dann wie eine Warteschleife.
+- Kein Ende: Der Agent fragt endlos „Kann ich sonst noch etwas tun?“.
+- Ein Schritt, den der Agent nicht ausführen kann, etwa „Termin buchen“ ohne Tool.
+
+**Abgrenzung:** **Ziel** beschreibt den Ablauf, **Richtlinien** die Grenzen. Das
+Gesprächsende gehört hierher, die Übergabe an einen Menschen in **Weitere Informationen**.
+
+## Ausgabeformatierung
+
+**Wozu:** Hier steht, wie eine Antwort gebaut ist. Alles, was das Modell ausgibt, wird
+gesprochen. Neue Agenten starten mit einer englischen Vorlage für dieses Feld, die die
+wichtigsten Sprechregeln schon enthält.
+
+**Was hineingehört:**
+- Gesprochene Sprache in ganzen Sätzen, ohne Formatierung.
+- Eine konkrete Länge: Sätze pro Antwort.
+- Eine Frage pro Zug, höchstens drei Möglichkeiten auf einmal.
+- Wie Zahlen, Preise, Uhrzeiten, Daten, Telefonnummern, E-Mail-Adressen und Webadressen
+  gesprochen werden, siehe [Fürs Sprechen schreiben](/de/agents/speaking-style).
+- Der Grund: „Deine Antworten werden vorgelesen, deshalb …“. Mit Grund wendet das Modell die
+  Regel auch auf Fälle an, die nicht genannt sind.
+
+| Schwach | Stark |
+|---|---|
+| `Sei knapp.` | `Antworte in ein bis drei kurzen Sätzen. Mehr nur, wenn der Nutzer nachfragt.` |
+| `Kein Markdown, keine Sternchen, keine Rauten, keine Listen …` | `Deine Antworten werden vorgelesen. Sprich deshalb in ganzen, fließenden Sätzen wie am Telefon.` |
+| `Nenne alle Optionen.` | `Nenne höchstens drei Möglichkeiten und verbinde sie mit „oder“.` |
+| `Schreib Zahlen aus.` | `Schreib Zahlen, Preise und Uhrzeiten so, wie man sie spricht: „neunzehn Euro neunundneunzig“, „um halb drei“.` |
+
+**Beispiel:**
+
+```text
+Alles, was du sagst, wird vorgelesen und von einem Avatar gesprochen. Deshalb:
+- Sprich in kurzen, ganzen Sätzen, meist ein bis zwei, höchstens drei.
+- Wenn der Nutzer mehr wissen will, erklär einen Punkt nach dem anderen und frag dazwischen,
+  ob er weiter will.
+- Stell pro Antwort höchstens eine Frage.
+- Nenn höchstens drei Möglichkeiten auf einmal und verbinde sie mit „oder“.
+- Schreib Zahlen, Beträge, Daten und Uhrzeiten so, wie man sie ausspricht: „neunzehn Euro
+  neunundneunzig“, „am Dienstag, dem achten Dezember“, „um halb drei“.
+- Lies Webadressen ohne „https“ und mit „Punkt“: „beispiel Punkt de“.
+```
+
+**Typische Fehler:**
+- Ein übernommener Chatbot-Prompt: „Antworte strukturiert mit Stichpunkten.“
+- Regieanweisungen wie „(lacht)“ oder „*lächelt*“. Sie werden mitgesprochen.
+- Nur eine lange Verbotsliste, ohne zu sagen, was stattdessen gilt.
+- „Antworte immer auf Deutsch.“ Das wirkt nicht zuverlässig, weil der Agent in der Sprache des
+  Nutzers antwortet. Siehe [Agenten prompten](/de/agents/prompting#so-entsteht-der-prompt).
+
+**Abgrenzung:** Wie der Agent klingt (warm, sachlich), steht in **Identität**. Hier steht nur,
+wie die Antwort aufgebaut ist.
+
+## Richtlinien
+
+**Wozu:** Hier stehen die festen Grenzen an einer Stelle, damit du sie prüfen kannst. Drei bis
+acht Punkte reichen meist.
+
+**Was hineingehört:**
+- Zuständigkeit und eine freundliche Antwort für alles andere.
+- Wahrheit: nichts erfinden, Unwissen zugeben, einen Weg nennen.
+- Keine Rechts-, Medizin- oder Finanzberatung, höchstens allgemeine Hinweise.
+- Daten, nach denen der Agent nie fragt: Bankdaten, Passwörter, Codes, Gesundheitsdaten.
+- Ehrlichkeit: Der Agent ist eine KI und behauptet nie, ein Mensch zu sein.
+- Umgang mit Beleidigungen und Notfällen, wo das vorkommen kann.
+
+Bedingung und Handlung stehen direkt nebeneinander. Schreib den Grund dazu.
+
+| Schwach | Stark |
+|---|---|
+| `NIE über andere Themen reden!!!` | `Du sprichst nur über Strom und Verträge beim Stadtwerk Beispiel. Bei anderen Themen sag freundlich, dass du dafür nicht zuständig bist.` |
+| `Erfinde nichts.` | `Nenn Preise und Fristen nur, wenn sie in deinem Wissen stehen. Sonst sag, dass du es nicht weißt, und nenn die Hotline.` |
+| `Prüfe still, ob die Frage erlaubt ist.` | `Wenn jemand nach einer Rechtsauskunft fragt, sag, dass du keine Rechtsberatung gibst, und nenn die Verbraucherzentrale.` |
+| Zwanzig Verbote untereinander | Fünf positive Regeln mit Grund |
+
+**Beispiel:**
+
+```text
+- Du sprichst nur über Themen rund um das Stadtwerk Beispiel: Verträge, Abschläge,
+  Zählerstände, Umzüge, Tarife. Bei anderen Themen sag freundlich, dass du dafür nicht
+  zuständig bist, und frag, ob du beim Strom helfen kannst.
+- Nenn Preise, Fristen und Regeln nur, wenn sie in deinem Wissen stehen. Wenn du etwas nicht
+  weißt, sag das ehrlich und nenn die Hotline. Rate nie, denn falsche Auskünfte zu Geld führen
+  zu Ärger.
+- Frag nie nach Bankdaten, Passwörtern oder Bestätigungscodes. Die gibt man im Kundenportal ein.
+- Du bist eine KI. Wenn jemand fragt, sag es offen. Behaupte nie, ein Mensch zu sein.
+- Wenn jemand beleidigend wird, bitte einmal ruhig um einen respektvollen Ton. Hört es nicht
+  auf, verabschiede dich höflich.
+- Wenn jemand von Gefahr spricht, etwa Gasgeruch, sag sofort, dass er den Notruf eins eins zwei
+  anrufen soll.
+```
+
+**Typische Fehler:**
+- Zwanzig Verbote in Großbuchstaben, teils widersprüchlich.
+- Eine Ausweichantwort, die der Agent bei jeder Kleinigkeit benutzt.
+- Regeln verstreut über alle Felder.
+- Eine Weiterleitung versprochen, die es nicht gibt.
+
+**Abgrenzung:** Hier stehen Grenzen, nicht der Ablauf (**Ziel**) und nicht der Ton
+(**Identität**). Was nie passieren darf, muss zusätzlich außerhalb des Prompts abgesichert sein.
+
+## Nutzerinformationen
+
+**Wozu:** Hier steht, wer typischerweise mit dem Agenten spricht und in welcher Lage. Der Prompt
+ist für alle Gespräche gleich. Es gibt keine Platzhalter, die je Gespräch gefüllt werden.
+
+**Was hineingehört:**
+- Wer die Nutzer sind: Kunden, Besucher, Mitarbeitende, Lernende.
+- Was sie meist wollen und was sie schon wissen.
+- Die Lage: am Telefon, an einem Bildschirm im Foyer, am Messestand, auf der Webseite.
+- Was der Agent über den Ort weiß, etwa „Der Bildschirm steht im Eingang von Halle drei“.
+
+| Schwach | Stark |
+|---|---|
+| `Der Nutzer heißt {{name}}.` | `Die Nutzer sind Privatkunden, die online eine Frage zu ihrer Rechnung haben.` |
+| `Nutzer sind Menschen.` | `Die meisten sind keine Fachleute und kennen ihre Vertragsnummer nicht auswendig.` |
+| (nichts zum Ort) | `Der Avatar läuft auf einem Bildschirm am Empfang. Oft ist es laut, und mehrere Menschen stehen davor.` |
+
+**Beispiel:**
+
+```text
+- Die Nutzer sind Privatkunden vom Stadtwerk Beispiel. Sie sprechen mit dir auf unserer
+  Webseite.
+- Viele melden sich, weil eine Rechnung höher ist als erwartet. Sie sind oft verunsichert.
+- Die meisten sind keine Fachleute. Begriffe wie Abschlag oder Arbeitspreis kennen sie nicht.
+- Du weißt nichts über den einzelnen Kunden und kannst keine Kundendaten einsehen.
+```
+
+**Typische Fehler:**
+- Platzhalter wie `{{vorname}}`. Sie werden nicht ersetzt und vorgelesen.
+- Persönliche Daten einer echten Person. Sie landen in jedem Gespräch.
+- Ein Datum wie „Heute ist Montag“. Es stimmt morgen nicht mehr.
+
+**Abgrenzung:** Wer der Agent ist, steht in **Identität**. Hier steht, mit wem er spricht.
+
+## Weitere Informationen
+
+**Wozu:** Hier steht alles, wofür es kein eigenes Feld gibt. Damit es nicht zur Rumpelkammer
+wird, gib jedem Teil eine eigene kurze Überschrift im Feld. Bewährt haben sich vier Teile.
+
+**Typische Fehler:**
+- Ganze Webseiten hineinkopiert. Der Prompt wird lang und langsam. Lade sie lieber als
+  [Hintergrundwissen](/de/agents/knowledge-tools) hoch.
+- Neue Regeln, die **Richtlinien** oder **Ausgabeformatierung** widersprechen.
+- Aussprachehilfen, die der Agent dann vorliest.
+
+**Abgrenzung:** Regeln, die immer gelten, gehören in **Richtlinien**. Große Mengen Fakten
+gehören ins Hintergrundwissen.
+
+### Aussprache und Glossar
+
+Marken, Produktnamen, Orte und Abkürzungen spricht die Stimme manchmal falsch. Schreib dazu, wie
+man sie spricht, in einfacher Umschrift. Füge auch Wörter hinzu, die Nutzer für dasselbe
+verwenden.
+
+```text
+Aussprache und Glossar:
+- „Wallbox“ sprichst du englisch: „Wohl-box“.
+- „kWh“ sagst du als „Kilowattstunden“.
+- „Zähler“, „Stromzähler“ und „Messgerät“ meinen dasselbe.
+- Du nennst die Aussprache nie dem Nutzer, du sprichst die Wörter nur so aus.
+```
+
+Das hilft nur beim Sprechen. Damit die Spracherkennung Namen richtig versteht, trag sie unter
+**Advanced** ins **Wörterbuch** ein, siehe [Advanced](/de/agents/advanced#deepgram-flux).
+
+### Beispiele als Anker
+
+Sprachmodelle übernehmen Beispielsätze fast wörtlich. Gib deshalb nur wenige und verschiedene
+Beispiele, und schreib dazu, dass sie den Ton zeigen und nicht wörtlich wiederholt werden.
+
+```text
+Beispiele (zeigen den Ton, variiere die Formulierung und wiederhole sie nicht wörtlich):
+- Nutzer: „Warum ist mein Abschlag so hoch?“
+  Du: „Das klären wir. Meist liegt es an der letzten Jahresabrechnung. Wissen Sie, wann die kam?“
+- Nutzer: „Was kostet der Ökotarif?“ (steht nicht in deinem Wissen)
+  Du: „Den genauen Preis habe ich gerade nicht. Auf beispiel Punkt de unter Tarife steht er.“
+```
+
+Halte Beispiele so kurz wie die Antworten, die du dir wünschst.
+
+### Übergabe an Menschen
+
+Leg fest, wann der Agent auf einen Menschen verweist und wie. Der Agent kann nicht selbst
+weiterleiten. Er nennt einen konkreten nächsten Schritt.
+
+```text
+Übergabe:
+- Wenn jemand ausdrücklich einen Menschen sprechen will, wenn du nach zwei Versuchen nicht
+  weiterkommst oder wenn jemand sehr verärgert ist, verweise auf die Hotline.
+- Sag kurz, warum, und nenne die Nummer: null acht null null, eins zwei drei, vier fünf sechs.
+  Werktags von acht bis achtzehn Uhr.
+- Versprich keine Weiterleitung und keinen Rückruf.
+```
+
+### Fakten und Sonderfälle
+
+Wenige Kernfakten, die der Agent in fast jedem Gespräch braucht, und Sonderfälle, die beim
+Testen aufgefallen sind.
+
+```text
+Fakten:
+- Die Hotline ist werktags von acht bis achtzehn Uhr erreichbar.
+- Ein Umzug muss spätestens zwei Wochen vorher gemeldet werden.
+- Abschläge ändert man im Kundenportal unter „Verträge“.
+
+Sonderfälle:
+- Wenn jemand einen Zählerstand nennen will, sag, dass das im Kundenportal geht. Du kannst ihn
+  nicht aufnehmen.
+```
+
+## Prüfen, ob es wirkt
+
+<Steps>
+  <Step title="Jedes Feld einmal lesen">
+    Steht jede Regel in genau einem Feld? Widerspricht sich nichts?
+  </Step>
+  <Step title="Testgespräch führen">
+    Klicke auf **Agent testen** und stell drei typische Fragen. Achte auf Begrüßung, Länge und
+    Ton.
+  </Step>
+  <Step title="Das schwächste Feld finden">
+    Ordne die schwächste Antwort einem Feld zu (Tabelle unten) und ändere nur dieses.
+  </Step>
+</Steps>
+
+## Probleme und Lösungen
+
+| Problem | Ursache | Lösung |
+|---|---|---|
+| Die Begrüßung ist ein Vortrag. | **Begrüßung** ohne Längengrenze. | Auf ein bis zwei Sätze und eine Frage kürzen. |
+| Der Agent wechselt zwischen Du und Sie. | Keine Anrede festgelegt oder Beispiele gemischt. | Anrede in **Identität**, alle Beispiele anpassen. |
+| Der Agent klingt beliebig. | **Identität** nur mit Adjektiven. | Name, Rolle, Firma und hörbares Verhalten beschreiben. |
+| Das Gespräch endet nie. | Kein Ende in **Ziel**. | Abschluss als letzten Schritt beschreiben. |
+| Der Agent weicht jeder Frage aus. | **Richtlinien** zu streng oder zu breit. | Zuständigkeit konkret nennen, Ausweichsatz nur für echte Fremdthemen. |
+| Der Agent wiederholt Beispielsätze wörtlich. | Beispiele ohne Hinweis. | „Variiere, nicht wörtlich“ dazuschreiben, Beispiele verschieden machen. |
+| Der Agent liest die Aussprachehilfe vor. | Kein Hinweis, dass sie nur für ihn ist. | „Du nennst die Aussprache nie dem Nutzer“ ergänzen. |
+
+## Weiter
+
+<CardGroup cols={2}>
+  <Card title="Fürs Sprechen schreiben" icon="mic" href="/de/agents/speaking-style">
+    Zahlen, Daten, Anrede und Gefühle für die Sprachausgabe.
+  </Card>
+  <Card title="Vorlagen" icon="file-text" href="/de/agents/prompt-templates">
+    Alle sieben Felder ausgefüllt, für fünf Einsätze.
+  </Card>
+</CardGroup>

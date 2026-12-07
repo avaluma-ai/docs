@@ -1,0 +1,307 @@
+---
+title: "Advanced: speech output, language model, speech recognition and turn taking"
+sidebarTitle: "Advanced"
+description: "Every setting for speech output, language model (LLM), speech recognition (STT), turn taking and tools of an Avaluma agent: what it does, what the default is and when to change it."
+---
+
+The models and turn taking decide how fast, how accurately and how naturally your agent listens and speaks.
+
+You set up speech output in the **Voice** section and everything else in the collapsible
+**Advanced** area at the bottom of the editor. The
+[defaults](/en/agents/overview#defaults-for-new-agents) fit most agents. Change something when a
+test shows that the agent understands poorly, answers too late or interrupts you.
+
+<Warning>
+  Wrong values under **Advanced** can make the agent understand worse, answer more slowly or not
+  speak at all. Every change is saved immediately and applies from the next conversation. Test
+  after every change.
+</Warning>
+
+A conversation runs through four stages: **speech recognition (STT)** turns the user's voice
+into text. **Turn taking** decides when the user has finished. The **language model (LLM)**
+writes the reply. **Speech output (TTS)** speaks it, and the avatar moves its face along.
+
+## Speech output
+
+### Choosing a speech model
+
+Under **Voice** you can also pick the ElevenLabs model that generates the
+speech. Every model offered works with your own instant voice clones (voice ID).
+
+| Model | Latency | Languages | When to use |
+|---|---|---|---|
+| **v4 Turbo** (default) | ~100 ms | 90+ | Preselected for new agents, highly expressive and fast. |
+| **Flash v2.5** | ~75 ms | 32 | Lowest latency when expressiveness is secondary. |
+| **v3 Conversational** | ~280 ms | 70+ | Expressive, but slower than v4 Turbo. |
+| **v4** | ~550 ms | 90+ | For comparison only, too slow for live conversations. |
+| **Flash v2** | ~75 ms | English only | English-only agents. |
+| **Multilingual v2** | higher | 29 | High audio quality when latency is secondary. |
+| **Turbo v2.5** | ~250 ms | 32 | The model of older agents. Same voice as Flash v2.5, only slower; ElevenLabs recommends switching. |
+
+New agents start on **v4 Turbo**. Existing agents keep their model until you
+change it yourself.
+
+Under **Language** you pick the language of the voice. It should match the conversation
+language.
+
+### Voice settings
+
+Under **Voice Settings** you adjust **Stability**, **Similarity** and
+**Speed** with sliders. Each slider has a **Voice default** checkbox above it.
+While it is checked, the value is not sent and ElevenLabs uses the voice's own
+setting. Uncheck it to enable the slider; it then starts at the ElevenLabs
+defaults: stability `0.5`, similarity `0.75`, speed `1.0`.
+
+Which sliders appear depends on the model:
+
+| Model | Stability | Similarity | Speed |
+|---|---|---|---|
+| **v4 Turbo**, **v4** | continuous | continuous | — |
+| **v3 Conversational** | only `0` (Creative), `0.5` (Natural), `1` (Robust) | — | — |
+| all others | continuous | continuous | 0.7–1.2 |
+
+<Note>
+  The sliders adapt automatically once you switch the model: unsupported ones
+  disappear, and on v3 a stability value in between is rounded to the nearest
+  preset.
+</Note>
+
+Voice settings only take effect in a conversation; you can't hear them in the voice preview.
+
+### Text chunking
+
+**Text chunking** controls the portions in which text is sent to ElevenLabs. Left unset, the
+agent picks the right value per model. You only need this field to experiment.
+
+| Option | Effect |
+|---|---|
+| **Automatic (recommended)** | The agent picks the right value per model. |
+| **Per sentence (not for v3/v4)** | Right for Flash and Turbo. Greyed out for v3 and v4, because speech output would break down there. |
+| **Per sentence (no intermediate close)** | Used automatically for v3 and v4. |
+| **Per word** | Smaller portions. Playback can start earlier, intonation suffers. |
+
+## Avatar ID
+
+The **Avatar ID** field shows the same value as the selection in the **Avatar** section. You only
+need it to enter an ID by hand. Allowed are a–z, A–Z, 0–9, `_` and `-`.
+
+## Language model (LLM)
+
+The language model writes the replies. You choose it under **LLM Provider** and **LLM Model**.
+
+| Provider | Model | Note |
+|---|---|---|
+| **LiveKit** | `gemma-4-31b-it` | Default for new agents, fast. |
+| **OpenAI** | `gpt-5.6-luna`, `gpt-5.4-mini`, `gpt-5.4-nano`, `gpt-5-mini`, `gpt-5-nano` | Text models. `gpt-5.4-mini` is best for web search. |
+| **OpenAI** | `gpt-realtime-mini`, `gpt-realtime-2.1-mini` | Realtime models, see below. |
+| **Cerebras** | `gpt-oss-120b` | Fast text model. |
+| **Cognigy** | Socket.IO endpoint | Instead of a language model, your own Cognigy flow answers. |
+
+Recommendations:
+
+- Stay with the default as long as replies are good and fast.
+- If your agent often needs [web search](/en/agents/knowledge-tools#web-search), try
+  `gpt-5.4-mini`.
+- When you switch models, test the prompt again. Models follow the same instructions with
+  different accuracy. Examples one model needed can get in the way with another.
+
+### Realtime models
+
+Realtime models process the user's speech directly. The STT block goes away.
+
+- **Output modality** **Text + Audio**: the model speaks itself. You then pick the voice in the
+  LLM block under **LLM Voice**, not in the **Voice** section. The model detects the end of turn
+  itself.
+- **Output modality** **Text only**: the model writes, ElevenLabs speaks, as with the other
+  models.
+- Realtime models take no background knowledge. Upload and import are locked then, see
+  [Knowledge & tools](/en/agents/knowledge-tools).
+
+### Cognigy
+
+With **Cognigy**, prompt, background knowledge and tools come from your flow. The
+**Prompting** and **Background knowledge** sections are hidden, and the advice on the prompting
+pages applies to your flow rather than to the agent.
+
+## Speech recognition (STT)
+
+Speech recognition turns the user's voice into text. The best prompt can't save what it
+misunderstands.
+
+| Provider | Models | Language |
+|---|---|---|
+| **Deepgram Flux** (default) | `flux-general-multi`, `flux-general-en (English)` | Selectable with `flux-general-multi`, see below |
+| **OpenAI Realtime Transcription** | `gpt-realtime-whisper` | selectable, default German |
+| **OpenAI Realtime** | `gpt-4o-mini-transcribe` (lower latency), `gpt-4o-transcribe` | selectable |
+| **OpenAI Transcribe** | `gpt-4o-mini-transcribe` (lower latency), `gpt-4o-transcribe` | selectable |
+
+<Warning>
+  When you switch the **STT Provider**, the editor resets all STT settings to the new provider's
+  defaults. A **Vocabulary** is lost in the process, so copy it first. The turn taking option
+  **STT endpointing (Deepgram Flux)** is reset as well, because it only works with Flux.
+</Warning>
+
+### Deepgram Flux
+
+Besides the text, Flux also detects when the user has finished. That's why it pairs with the
+turn taking option **STT endpointing (Deepgram Flux)**.
+
+**Model:**
+
+| Model | When |
+|---|---|
+| `flux-general-en (English)` | Only for English-only conversations. It has no language setting and understands other languages poorly. |
+| `flux-general-multi` | For German, for mixed conversations and for every other supported language. Billed at a different rate than `flux-general-en`. |
+
+**Language** (only with `flux-general-multi`): **Auto**, English, Deutsch, Español, Français,
+Italiano, Nederlands, Português, Русский, हिन्दी and 日本語.
+
+- **Auto** detects the language itself, even when it changes during the conversation.
+- A fixed language biases recognition towards it. Other languages are then understood less
+  well.
+- Recommendation: if your users almost always speak the same language, set it. Otherwise use
+  **Auto**.
+
+**EOT and Eager EOT:**
+
+| Field | Range | Default | Effect |
+|---|---|---|---|
+| **EOT** | 0.5 to 0.9 | 0.7 | How sure Flux must be that the user has finished. Higher waits longer, lower answers faster. |
+| **Eager EOT** | 0.3 to 0.9 | 0.4 | A provisional end of turn the language model can already start answering on. Must be less than or equal to EOT. |
+
+Empty means default. If the agent cuts off users who pause to think, raise **EOT** in small
+steps, for example to 0.8.
+
+**Vocabulary (names & terms):**
+
+Here you enter names, product names and technical terms speech recognition should favor. One
+term per line, spelled exactly as it should appear in the text.
+
+| Rule | Value |
+|---|---|
+| Count | at most 100 terms |
+| Length per term | at most 50 characters |
+| All together | at most 1,000 characters |
+| Spelling | plain spelling, no phonetic notation |
+| Best | 20 to 50 targeted terms, no everyday words |
+
+The vocabulary helps with **understanding**. How the agent **pronounces** a name is set in the
+prompt, see [Pronunciation and glossary](/en/agents/prompt-sections#pronunciation-and-glossary).
+
+## Turn taking
+
+Turn taking decides when the user has finished and the agent may answer. Too early and the agent
+interrupts. Too late and the conversation drags. With realtime models on **Text + Audio**, the
+model detects the end of turn itself and this block goes away.
+
+### Detection model
+
+| Option | Effect |
+|---|---|
+| **Not configured (SDK default)** | Nothing is set; the agent uses its built-in default. |
+| **Audio turn detector (recommended)** | A model listens for whether a sentence is complete. With **Model version** and **Unlikely Threshold**. |
+| **STT endpointing (Deepgram Flux)** | Flux detects the end of turn itself, saving the separate detector step. Only selectable with Deepgram Flux. Default for new agents. |
+| **VAD only (minimal latency)** | Pure silence detection without semantics. Cuts off pauses in the middle of a sentence. |
+| **Text model (deprecated)** | Will be removed. Only for special cases. |
+
+**Audio turn detector:**
+
+- **Model version:** **Automatic (SDK decides)** lets the agent choose. **v1** is the full model
+  via LiveKit Inference, **v1-mini** runs locally.
+- **Unlikely Threshold** (0 to 1): how confident the model must be before the turn counts as
+  finished. Lower responds faster, higher waits longer. Leave it empty to use the per-language
+  calibrated values.
+
+**STT endpointing:**
+
+- **Silero VAD** **on (default)**: an additional voice detector quickly notices that someone is
+  speaking and interrupts the avatar.
+- **off**: only Flux detects the start of speech. Noises the VAD mistakes for speech no longer
+  interrupt the avatar. Interruptions only happen on recognized words, so slightly later.
+  Useful in noisy places such as a trade fair booth.
+
+### Timing
+
+These fields apply to every detection model. Empty means default.
+
+| Field | Range | Default | Effect |
+|---|---|---|---|
+| **Endpointing** | **fixed** or **dynamic** | **fixed** (new agents: **dynamic**) | **dynamic** adapts the wait to the speech pauses in the conversation. **fixed** always uses the configured values. |
+| **Min. delay (s)** | 0 to 5 | 0.3 with the audio detector, 0.5 otherwise | How long to wait after the last detected speech before replying. |
+| **Max. delay (s)** | 0 to 10 | 2.5 or 3.0 | The longest wait, even if the detection model isn't sure yet. |
+| **Preemptive TTS** | on or off | off (new agents: on) | Starts speech output before the end of turn is confirmed. Saves time but wastes compute when the user keeps talking. |
+
+With **Cognigy**, **Preemptive TTS** is not available.
+
+Recommendations:
+
+- **Agent interrupts:** raise **Min. delay (s)** in steps of 0.1 s; with Flux also raise **EOT**.
+- **Agent answers sluggishly:** set **Endpointing** to **dynamic** and turn **Preemptive TTS**
+  on.
+- **Noisy place, avatar keeps stopping:** with Flux, turn **Silero VAD** off.
+- Change one value at a time and test with real sentences, including pauses to think.
+
+## Tools
+
+Under **Tools** you give the agent tools. Each tool has a **Name** (a–z, A–Z, `_` and `-`), a
+**Description** and a **Type**.
+
+| Type | What it does |
+|---|---|
+| **HTTP Request** | Fetches a fixed address and hands the response to the model. The model passes no values, so it can read data but cannot send anything the user said. |
+| **Document** | Searches your own documents for matching passages. |
+| **Document (CAG)** | Gives the model a knowledge area made of several PDFs. |
+| **Train departures (DB)** | Returns departures at a German railway station, without connections with changes. |
+
+- The **Description** decides when the model calls a tool. Describe precisely when and what for.
+- With **Notify user when called**, the avatar says so when it calls the tool. That bridges the
+  wait.
+- If the agent has tools, it looks up factual questions there first, see
+  [Prompting agents](/en/agents/prompting#how-the-prompt-is-built).
+- Refer to a tool in the prompt by the same name as here. If the prompt mentions a tool that
+  doesn't exist, the agent may claim calls that never happen.
+
+## Check it worked
+
+<Steps>
+  <Step title="Note the starting point">
+    Before the change, run a conversation with **Test agent** and note what bothers you: too
+    late, interrupting, misunderstanding.
+  </Step>
+  <Step title="Change one value">
+    Change exactly one setting. The editor saves immediately.
+  </Step>
+  <Step title="Test again">
+    Start a new conversation and say the same sentences, including pauses and interruptions. If
+    it's worse, set the old value again.
+  </Step>
+</Steps>
+
+## Troubleshooting
+
+| Problem | Cause | Fix |
+|---|---|---|
+| The agent understands German poorly. | `flux-general-en (English)` is selected. | `flux-general-multi` with **Deutsch** or **Auto**. |
+| The agent answers in English although German was spoken. | Recognition picked the wrong language. | With Flux, set **Language** to **Deutsch**. |
+| Names are spelled wrong. | Speech recognition doesn't know them. | Add them to the **Vocabulary**. |
+| The vocabulary is gone. | The STT provider was switched. | Enter it again; copy it before every switch. |
+| The agent interrupts. | Wait time too short. | Raise **Min. delay (s)** or **EOT**. |
+| Long pause before every reply. | Wait too long, lots of knowledge or a slow model. | **dynamic** and **Preemptive TTS**, shorten the prompt, try a faster model. |
+| The avatar stops at noises. | The VAD takes noise for speech. | With Flux, turn **Silero VAD** off. |
+| The agent listens but stops answering. | Text chunking doesn't fit the model. | Set **Text chunking** to **Automatic (recommended)**. |
+| The voice sounds different from the preview. | Voice settings only apply in conversations. | Listen in a test conversation, not the preview. |
+| Uploading background knowledge is locked. | A realtime model is selected. | Choose a text model or work without documents. |
+
+## Next
+
+<CardGroup cols={2}>
+  <Card title="Prompting agents" icon="message-square" href="/en/agents/prompting">
+    How the seven fields become the prompt.
+  </Card>
+  <Card title="Testing prompts" icon="circle-check" href="/en/agents/prompt-testing">
+    Checklist and troubleshooting.
+  </Card>
+  <Card title="Overview" icon="layout-grid" href="/en/agents/overview">
+    The agent editor and the defaults for new agents.
+  </Card>
+</CardGroup>

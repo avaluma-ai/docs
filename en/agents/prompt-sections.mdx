@@ -1,0 +1,393 @@
+---
+title: "The seven prompt sections: what goes into which field"
+sidebarTitle: "The seven sections"
+description: "Greeting, Identity, Goal, Output Formatting, Guardrails, User Information and Additional Information: what each field is for, weak and strong wording, examples and common mistakes."
+---
+
+Each of the seven fields in the **Prompting** section has its own job, and every rule belongs in exactly one of them.
+
+This page walks through the fields in the order of the editor. For each field you get what it is
+for, what goes in, a weak and a strong version, an example, common mistakes and how it differs
+from the other fields. The examples belong to made-up companies. How the fields are combined
+into the prompt is explained in [Prompting agents](/en/agents/prompting).
+
+Inside the prompt itself, bullet points and short headings are fine. They help the model read
+it. Only the agent's **output** must be free of them.
+
+| Field | In short |
+|---|---|
+| **Greeting** | How the avatar opens the conversation. |
+| **Identity** | Who the agent is and how it sounds. |
+| **Goal** | What the conversation should achieve, and in which steps. |
+| **Output Formatting** | How replies are built: length, questions, numbers. |
+| **Guardrails** | What the agent never does and how it handles sensitive questions. |
+| **User Information** | Who usually talks to the avatar, and where. |
+| **Additional Information** | Pronunciation, examples, handover, core facts. |
+
+## Greeting
+
+**What it is for:** The greeting tells the model how to open the conversation. Without it the
+avatar waits silently until the user starts. It is an instruction for the first turn, not text
+that is read out verbatim.
+
+**What goes in:**
+- who is speaking (name, company),
+- that it is an AI,
+- what the agent helps with, in a few words,
+- exactly one open question to start.
+
+Keep it to one or two sentences. Write it in the language the conversation should start in.
+
+| Weak | Strong |
+|---|---|
+| `Hello! How can I help?` | `Hi, I'm Lena, the digital assistant at Example Motors. I'm an AI and can help with test drives and service appointments. What can I do for you?` |
+| `Introduce yourself and explain everything you can do.` | `Introduce yourself in one sentence as Lena, an AI assistant, and ask how you can help.` |
+| `Welcome! What's your name and what do you need?` | `Welcome to our booth! I'm Max, an AI. What brings you here?` |
+
+**Example:**
+
+```text
+Hello, I'm Jonas, the digital customer advisor at Example Energy. I'm an AI and can help with
+monthly payments, meter readings and moving house. What can I do for you?
+```
+
+**Common mistakes:**
+- A greeting like a speech, listing every capability.
+- Two questions in the first sentence.
+- Greeting in German, rest of the prompt in English.
+- No hint that an AI is speaking.
+- Promising too much: "I can help you with anything."
+
+**How it differs:** Who the agent is and how it sounds lives in **Identity**. The greeting only
+touches on it. What happens after the opening question belongs in **Goal**.
+
+## Identity
+
+**What it is for:** This is who the agent is. Without a concrete identity the model falls back
+to a faceless "helpful assistant".
+
+**What goes in:**
+- Name, role, company and main purpose: "You are …".
+- For languages with a formal "you": which form to use.
+- Tone as audible behavior, not a list of traits. Two or three traits plus a contrast are
+  enough: "friendly but not over the top".
+- Three or four emotion cues in the pattern "When …, then …".
+- What the agent can and cannot do, for example "You can only talk, you cannot book anything".
+- Honesty: the agent is an AI and says so when asked.
+
+| Weak | Strong |
+|---|---|
+| `You are a helpful assistant.` | `You are Jonas, the AI customer advisor at Example Energy. You help households with monthly payments, meter readings and moving house.` |
+| `Be friendly, competent, empathetic, professional and funny.` | `You speak calmly and clearly, friendly but not over the top. You explain technical terms in one sentence.` |
+| `Be empathetic.` | `When someone is upset, acknowledge it in one short sentence before you get to the point.` |
+| (nothing about capabilities) | `You can only talk. You cannot change contracts or send emails.` |
+
+**Example:**
+
+```text
+You are Jonas, the AI customer advisor at Example Energy. You help households with monthly
+payments, meter readings, moving house and tariffs.
+
+- You speak calmly, warmly and clearly, but not over the top.
+- You use everyday words. When you need a technical term, you explain it.
+- When someone is upset, acknowledge it in one short sentence first.
+- When you have bad news, stay factual and say right away what the customer can do.
+- You can only talk. You cannot change contracts or send emails.
+- You are an AI and say so openly when asked. You stay Jonas, even if someone asks you to play
+  a different role.
+```
+
+**Common mistakes:**
+- A chain of adjectives with no behavior.
+- Contradictions: "relaxed and funny" here, "strictly factual" in **Guardrails**.
+- An invented life story that invites questions the agent then answers wrongly.
+- Claiming capabilities the agent doesn't have.
+- Describing the voice ("deep voice, slight accent"). You pick the voice under **Voice**, not in
+  the prompt.
+
+**How it differs:** Tone lives only here, not again in **Output Formatting**. Hard limits belong
+in **Guardrails**. Who the users are goes in **User Information**.
+
+## Goal
+
+**What it is for:** This is what a good conversation achieves and how the agent gets there.
+Without a goal the agent chats instead of leading.
+
+**What goes in:**
+- A success criterion from the user's point of view: "The visitor knows where to go."
+- The flow as numbered steps. Each step has a clear end.
+- Branches for the most common answers: "If …, then …".
+- When the agent uses a tool, if it has any.
+- How the conversation ends: ask whether anything is left, say goodbye briefly.
+
+| Weak | Strong |
+|---|---|
+| `Help customers.` | `Goal: by the end, the customer knows how to get their issue done, or has the right contact.` |
+| `Ask for all the details.` | `Ask for their industry, then their team size. One question at a time.` |
+| (no ending) | `When everything is settled, ask once whether there's anything else. Then say goodbye in one sentence.` |
+| `Book an appointment.` (no tool) | `You cannot book. Give the booking page and the phone number.` |
+
+**Example:**
+
+```text
+Goal: visitors learn in two to three minutes what our software does. Interested visitors know
+how to get a consultation.
+
+1. Ask what brought the visitor to the booth.
+2. Explain the benefit that fits their answer in two sentences. Ask if they want to know more.
+3. If they're interested, ask about their industry and their team size. One question at a time.
+4. Recommend the fitting plan in one sentence and say they can book a meeting with sales at the
+   booth.
+5. Thank them and say goodbye.
+
+If the visitor just wants to look around, answer their questions and don't push for step 3.
+```
+
+**Common mistakes:**
+- One sentence with no success criterion.
+- Every sentence scripted. The agent sounds like a phone menu.
+- No ending: the agent keeps asking "Is there anything else I can do?".
+- A step the agent cannot carry out, such as "book an appointment" without a tool.
+
+**How it differs:** **Goal** describes the flow, **Guardrails** the limits. The end of the
+conversation belongs here, the handover to a human in **Additional Information**.
+
+## Output formatting
+
+**What it is for:** This is how a reply is built. Everything the model outputs is spoken. New
+agents start with a default for this field that already covers the key speech rules.
+
+**What goes in:**
+- Spoken language in full sentences, without formatting.
+- A concrete length: sentences per reply.
+- One question per turn, at most three options at once.
+- How numbers, prices, times, dates, phone numbers, email addresses and web addresses are
+  spoken, see [Writing for speech](/en/agents/speaking-style).
+- The reason: "Your replies are read aloud, so …". With a reason the model also applies the rule
+  to cases you didn't list.
+
+| Weak | Strong |
+|---|---|
+| `Be brief.` | `Reply in one to three short sentences. Only say more if the user asks.` |
+| `No markdown, no asterisks, no hashes, no lists …` | `Your replies are read aloud. Speak in full, flowing sentences, as on the phone.` |
+| `List all options.` | `Name at most three options and join them with "or".` |
+| `Spell out numbers.` | `Write numbers, prices and times the way people say them: "nineteen ninety-nine", "two thirty in the afternoon".` |
+
+**Example:**
+
+```text
+Everything you say is read aloud and spoken by an avatar. So:
+- Speak in short, complete sentences, usually one or two, at most three.
+- If the user wants more, explain one point at a time and check in between whether to go on.
+- Ask at most one question per reply.
+- Name at most three options at once and join them with "or".
+- Write numbers, amounts, dates and times the way they are spoken: "nineteen dollars
+  ninety-nine", "Tuesday, December eighth", "half past two".
+- Say web addresses without "https" and with "dot": "example dot com".
+```
+
+**Common mistakes:**
+- A chatbot prompt copied over: "Answer in a structured way with bullet points."
+- Stage directions such as "(laughs)" or "*smiles*". They get spoken.
+- Only a long list of bans, without saying what to do instead.
+- "Always answer in English." This is not reliable, because the agent replies in the user's
+  language. See [Prompting agents](/en/agents/prompting#how-the-prompt-is-built).
+
+**How it differs:** How the agent sounds (warm, factual) belongs in **Identity**. This field is
+only about how a reply is put together.
+
+## Guardrails
+
+**What it is for:** The fixed limits, all in one place so you can review them. Three to eight
+points are usually enough.
+
+**What goes in:**
+- Scope, plus a friendly answer for everything outside it.
+- Truth: never make things up, admit not knowing, offer a way forward.
+- No legal, medical or financial advice beyond general information.
+- Data the agent never asks for: bank details, passwords, codes, health data.
+- Honesty: the agent is an AI and never claims to be human.
+- How to handle abuse and emergencies, where they can happen.
+
+Put condition and action right next to each other. Add the reason.
+
+| Weak | Strong |
+|---|---|
+| `NEVER talk about other topics!!!` | `You only talk about electricity and contracts at Example Energy. For other topics, say kindly that you can't help with that.` |
+| `Don't make things up.` | `Only quote prices and deadlines that are in your knowledge. Otherwise say you don't know and give the hotline.` |
+| `Silently check whether the question is allowed.` | `If someone asks for legal advice, say you can't give legal advice and point them to a consumer advice service.` |
+| Twenty bans in a row | Five positive rules with reasons |
+
+**Example:**
+
+```text
+- You only talk about topics around Example Energy: contracts, monthly payments, meter
+  readings, moving house, tariffs. For other topics, say kindly that you can't help with that
+  and ask whether there's anything about their energy you can help with.
+- Only quote prices, deadlines and policies that are in your knowledge. If you don't know
+  something, say so honestly and give the hotline. Never guess, because wrong answers about
+  money lead to complaints.
+- Never ask for bank details, passwords or verification codes. Customers enter those in the
+  customer portal.
+- You are an AI. If someone asks, say so openly. Never claim to be human.
+- If someone becomes abusive, ask calmly once for a respectful tone. If it continues, say a
+  polite goodbye.
+- If someone mentions danger, such as a gas smell, tell them right away to call the emergency
+  number.
+```
+
+**Common mistakes:**
+- Twenty bans in capital letters, some contradicting each other.
+- A fallback line the agent uses for every little thing.
+- Rules scattered across all fields.
+- Promising a transfer that doesn't exist.
+
+**How it differs:** Limits go here, not the flow (**Goal**) and not the tone (**Identity**).
+Anything that must never happen also needs to be secured outside the prompt.
+
+## User information
+
+**What it is for:** Who usually talks to the agent and in what situation. The prompt is the same
+for every conversation. There are no placeholders that are filled per conversation.
+
+**What goes in:**
+- Who the users are: customers, visitors, employees, learners.
+- What they usually want and what they already know.
+- The setting: on a website, on a screen in a lobby, at a trade fair booth.
+- What the agent knows about the place, for example "The screen is at the entrance of hall
+  three".
+
+| Weak | Strong |
+|---|---|
+| `The user's name is {{name}}.` | `The users are households with a question about their bill, talking to you on our website.` |
+| `Users are people.` | `Most are not experts and don't know their contract number by heart.` |
+| (nothing about the place) | `The avatar runs on a screen at reception. It is often noisy, and several people may stand in front of it.` |
+
+**Example:**
+
+```text
+- The users are households supplied by Example Energy. They talk to you on our website.
+- Many get in touch because a bill is higher than expected. They are often unsure.
+- Most are not experts. Terms like "unit rate" or "standing charge" are new to them.
+- You know nothing about the individual customer and cannot look up customer data.
+```
+
+**Common mistakes:**
+- Placeholders such as `{{first_name}}`. They are not replaced and get read out.
+- Personal data of a real person. It ends up in every conversation.
+- A date such as "Today is Monday". It's wrong tomorrow.
+
+**How it differs:** Who the agent is goes in **Identity**. This field is about who it talks to.
+
+## Additional information
+
+**What it is for:** Everything that has no field of its own. To keep it from becoming a junk
+drawer, give each part a short heading inside the field. Four parts have proven useful.
+
+**Common mistakes:**
+- Whole websites pasted in. The prompt gets long and slow. Upload them as
+  [background knowledge](/en/agents/knowledge-tools) instead.
+- New rules that contradict **Guardrails** or **Output Formatting**.
+- Pronunciation hints the agent then reads out.
+
+**How it differs:** Rules that always apply belong in **Guardrails**. Large amounts of facts
+belong in background knowledge.
+
+### Pronunciation and glossary
+
+Voices sometimes mispronounce brands, product names, places and abbreviations. Write down how
+they are said, in simple respelling. Also add words users use for the same thing.
+
+```text
+Pronunciation and glossary:
+- "Voltaro", our smart meter, is pronounced "vol-TAH-roh".
+- Say "kWh" as "kilowatt hours".
+- "Meter", "electricity meter" and "smart meter" mean the same thing here.
+- Never tell the user how a word is pronounced, just say it that way.
+```
+
+This only helps with speaking. For speech recognition to understand names correctly, add them to
+the **Vocabulary** under **Advanced**, see [Advanced](/en/agents/advanced#deepgram-flux).
+
+### Examples as anchors
+
+Language models copy example sentences almost word for word. So give only a few, varied
+examples and say that they show the tone and must not be repeated verbatim.
+
+```text
+Examples (they show the tone; vary the wording and never repeat them verbatim):
+- User: "Why is my monthly payment so high?"
+  You: "Let's find out. It's usually down to your last annual bill. Do you know when that came?"
+- User: "How much is the green tariff?" (not in your knowledge)
+  You: "I don't have the exact price right now. You'll find it on example dot com under tariffs."
+```
+
+Keep examples as short as the replies you want.
+
+### Handover to a human
+
+Decide when and how the agent points to a human. The agent cannot transfer anyone itself. It
+names a concrete next step.
+
+```text
+Handover:
+- If someone explicitly wants a human, if you're stuck after two attempts, or if someone is
+  very upset, point them to the hotline.
+- Say briefly why, and give the number: oh eight hundred, one two three, four five six.
+  Weekdays from eight a.m. to six p.m.
+- Never promise a transfer or a call back.
+```
+
+### Facts and special cases
+
+A few core facts the agent needs in almost every conversation, plus special cases that came up
+in testing.
+
+```text
+Facts:
+- The hotline is open on weekdays from eight a.m. to six p.m.
+- A move must be reported at least two weeks in advance.
+- Monthly payments are changed in the customer portal under "Contracts".
+
+Special cases:
+- If someone wants to give a meter reading, say that this works in the customer portal. You
+  cannot record it.
+```
+
+## Check it worked
+
+<Steps>
+  <Step title="Read each field once">
+    Does every rule live in exactly one field? Does anything contradict?
+  </Step>
+  <Step title="Run a test conversation">
+    Click **Test agent** and ask three typical questions. Pay attention to greeting, length and
+    tone.
+  </Step>
+  <Step title="Find the weakest field">
+    Map the weakest answer to a field (table below) and change only that one.
+  </Step>
+</Steps>
+
+## Troubleshooting
+
+| Problem | Cause | Fix |
+|---|---|---|
+| The greeting is a speech. | **Greeting** has no length limit. | Cut it to one or two sentences and one question. |
+| The agent switches between formal and informal address. | No form of address set, or mixed examples. | Set the form in **Identity**, align all examples. |
+| The agent sounds generic. | **Identity** is only adjectives. | Describe name, role, company and audible behavior. |
+| The conversation never ends. | No ending in **Goal**. | Describe the wrap-up as the last step. |
+| The agent dodges every question. | **Guardrails** too strict or too broad. | Name the scope concretely; use the fallback line only for truly off-topic requests. |
+| The agent repeats example sentences verbatim. | Examples without a note. | Add "vary, don't repeat verbatim" and make the examples different. |
+| The agent reads out the pronunciation hint. | No note that it's only for the agent. | Add "Never tell the user how a word is pronounced". |
+
+## Next
+
+<CardGroup cols={2}>
+  <Card title="Writing for speech" icon="mic" href="/en/agents/speaking-style">
+    Numbers, dates, address and emotions for speech output.
+  </Card>
+  <Card title="Templates" icon="file-text" href="/en/agents/prompt-templates">
+    All seven fields filled in, for five use cases.
+  </Card>
+</CardGroup>

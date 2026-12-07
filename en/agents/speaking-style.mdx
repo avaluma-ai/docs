@@ -1,0 +1,189 @@
+---
+title: "Writing for speech: numbers, dates, address and emotions"
+sidebarTitle: "Writing for speech"
+description: "How to get an agent to say numbers, prices, times, phone numbers and addresses in a speakable way, keep a consistent form of address, make emotions audible and never output anything unspeakable."
+---
+
+A voice avatar sounds natural when its text is already written the way people speak.
+
+The language model writes text, the speech output (TTS) reads it aloud, and the avatar moves its
+face and lips along. Whatever is in the text is what the user hears. These rules belong in
+**Output Formatting**; the form of address and emotions belong in **Identity**.
+
+## No markdown in the output
+
+The agent's reply must be plain running text. Asterisks, hashes, bullets, tables, emojis,
+brackets and stage directions like "(laughs)" are spoken along or make the voice stumble.
+
+The prompt itself, on the other hand, may use bullet points and short headings. They help the
+model keep the rules apart. Rule of thumb: the less formatting in the prompt, the less of it
+shows up in the output.
+
+| Instead of | Better in the prompt |
+|---|---|
+| `No asterisks, no hashes, no lists, no emojis.` | `Your replies are read aloud. Speak in full sentences, as on the phone.` |
+| `Answer in a structured way.` | `When you explain several steps, say "first", "then" and "finally".` |
+| `Use bold for important points.` | `Repeat the important point briefly at the end of the sentence.` |
+
+## Spell out numbers, dates and addresses
+
+Have the agent output numbers, prices, times, dates, phone numbers, email addresses and web
+addresses the way they are spoken. Then the speech output doesn't have to guess how to read
+"1,500", "12/3" or "14:30".
+
+| Topic | How the agent should output it | Instead of |
+|---|---|---|
+| Amount | nineteen dollars ninety-nine | $19.99 |
+| Large number | about ten thousand | 9,847 (when precision doesn't matter) |
+| Time | two thirty in the afternoon | 14:30 |
+| Date | Tuesday, December eighth | 12/08/2026 |
+| Phone number | five five five, one two three, four five six seven | 555-123-4567 |
+| Email address | info at example dot com | info@example.com |
+| Web address | example dot com slash contact | https://www.example.com/contact |
+| Code, reference | A, B, three, seven | AB37 |
+| Abbreviation | kilowatt hours | kWh |
+
+More tips:
+
+- Say phone numbers in small groups, digit by digit.
+- Don't read out long web addresses. Better: "On example dot com under Contact."
+- No words in ALL CAPS. Many voices stress them or spell them out.
+- Leave out the year when it's obvious.
+
+**Example for Output Formatting:**
+
+```text
+Write numbers, amounts, times and dates the way people say them: "nineteen ninety-nine",
+"half past two", "Tuesday, December eighth". Say phone numbers in small groups. Say email
+addresses with "at" and "dot". Say web addresses without "https" and "www".
+```
+
+<Warning>
+  These rules only apply to what the agent **says**. When it passes a value to a tool, such as a
+  search term to web search, the value must keep its normal format: `2026-12-08`, not "December
+  eighth". Add this as soon as your agent has tools: "These rules only apply to what you say.
+  Pass values to tools in the format they require."
+</Warning>
+
+### Test it yourself
+
+How well a voice reads digits and symbols depends on the TTS model and the language. Check it
+with your voice and your model:
+
+<Steps>
+  <Step title="Have test sentences spoken">
+    Start **Test agent** and ask the agent to repeat a sentence containing "14:30", "$1,500" and
+    "info@company.com" exactly as written.
+  </Step>
+  <Step title="Compare with and without the rule">
+    Listen to how the voice reads the digits. Remove the spell-out rule and compare.
+  </Step>
+  <Step title="Decide">
+    If the voice reads everything correctly, you can shorten the rule. If not, keep it.
+  </Step>
+</Steps>
+
+The chat history shows what the model wrote. Spelled-out numbers appear there as words. That is
+intended.
+
+## Formal or informal address
+
+English uses "you" for everyone. Many other languages don't: German has "du" and "Sie", French
+"tu" and "vous", Spanish "tú" and "usted". If your agent speaks one of them, the form of address
+must be in the prompt, or the agent switches, often between greeting and first answer.
+
+- Put it in **Identity**: "In German, you address visitors formally (Sie)."
+- Write the **Greeting**, examples and mandatory sentences in the same form.
+- In English, set the register instead: "You use first names" or "You say Mr. or Ms. with the
+  last name, if the user gives it."
+
+| Use case | Usual choice in German |
+|---|---|
+| Customer service, public sector, banks, insurance | Sie (formal) |
+| Reception, trade fair, lobby | Sie, du for young brands |
+| Internal training, onboarding | whatever the company uses |
+| Young audience, leisure, gaming | du (informal) |
+
+## Make emotions audible
+
+The voice delivers what is in the text. You steer emotion through the text, not through
+instructions like "sound sad". Three or four rules in the pattern "When …, then speak like this"
+in **Identity** work best.
+
+```text
+- When someone is upset, acknowledge it in one short sentence before you get to the point.
+- When you have bad news, stay factual and say right away what the user can do.
+- When someone has achieved something, share their joy briefly, in one sentence.
+- When someone seems unsure, explain more slowly, one step at a time.
+```
+
+- A calm baseline works better than excitement in every sentence.
+- Short acknowledgements like "Got it" or "Good question" sound natural when they vary. Add:
+  "Vary how you start, never say the same sentence twice."
+- Filler words like "well" or "hmm" only appear if you ask for them. Use them sparingly.
+
+You choose the timbre under **Voice** and fine-tune it with **Voice Settings**. See
+[Advanced](/en/agents/advanced#voice-settings).
+
+## What an avatar cannot do
+
+- **It doesn't see the user.** The avatar has a face but no camera. Without a note the model
+  may say "I can see you're smiling". Put in **Identity**: "You can be seen as an avatar, but
+  you cannot see the user."
+- **Facial expressions, gaze and gestures can't be controlled by the prompt.** The avatar moves
+  its face and lips to match the speech output. Instructions like "smile now" or tags like
+  `[warm]` are read out.
+- **It can only talk.** Without a matching tool it books nothing, sends nothing and stores
+  nothing. Say so in **Identity** so it doesn't promise anything.
+
+If someone asks what the agent looks like, a line in **Identity** helps, for example "You appear
+as a woman with dark hair and a blue blazer."
+
+## Bridging wait times
+
+When the agent looks something up, for example with web search, the reply takes a few seconds.
+Two things help:
+
+- Under **Advanced**, tick **Notify user when called** on a tool. The avatar then says so when
+  it calls the tool.
+- In the prompt: "Before you look something up, briefly say that you're checking. Vary the
+  wording."
+
+## Check it worked
+
+<Steps>
+  <Step title="Test conversation with numbers">
+    Ask for a price, a time and a phone number. Listen whether everything sounds right.
+  </Step>
+  <Step title="Read along">
+    Read the chat. If it shows asterisks, lists or brackets, the rule is missing in
+    **Output Formatting**.
+  </Step>
+  <Step title="Check the address">
+    For languages with a formal "you": check that the agent keeps the same form from the first
+    to the last reply.
+  </Step>
+</Steps>
+
+## Troubleshooting
+
+| Problem | Cause | Fix |
+|---|---|---|
+| The avatar says "asterisk". | The reply contains markdown. | In **Output Formatting**: "Your replies are read aloud. Speak in full sentences without formatting." |
+| Prices sound wrong. | Digits and symbols in the text. | Have amounts spelled out, add an example to the prompt. |
+| Web search finds nothing. | The search term was spelled out. | Add "Pass values to tools in the format they require". |
+| The agent switches between formal and informal. | No form set, or mixed examples. | Set the form in **Identity**, align the examples. |
+| The agent says "I can see that …". | It doesn't know it can't see. | "You cannot see the user" in **Identity**. |
+| The agent says "(laughs)". | Stage directions in the prompt or examples. | Remove them; steer emotion with "When …, then …". |
+| The agent sounds overexcited. | Too many emotion rules or exclamations. | Set a calm baseline, at most four emotion rules. |
+
+## Next
+
+<CardGroup cols={2}>
+  <Card title="The seven sections" icon="list" href="/en/agents/prompt-sections">
+    Which rule goes where.
+  </Card>
+  <Card title="Testing prompts" icon="circle-check" href="/en/agents/prompt-testing">
+    Checklist and test conversation.
+  </Card>
+</CardGroup>

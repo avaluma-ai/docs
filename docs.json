@@ -25,6 +25,12 @@
             "group": "Agents",
             "pages": [
               "en/agents/overview",
+              "en/agents/prompting",
+              "en/agents/prompt-sections",
+              "en/agents/speaking-style",
+              "en/agents/prompt-templates",
+              "en/agents/prompt-testing",
+              "en/agents/advanced",
               "en/agents/knowledge-tools",
               "en/agents/embedding",
               "en/agents/kiosk"
@@ -114,6 +120,12 @@
             "group": "Agents",
             "pages": [
               "de/agents/overview",
+              "de/agents/prompting",
+              "de/agents/prompt-sections",
+              "de/agents/speaking-style",
+              "de/agents/prompt-templates",
+              "de/agents/prompt-testing",
+              "de/agents/advanced",
               "de/agents/knowledge-tools",
               "de/agents/embedding",
               "de/agents/kiosk"

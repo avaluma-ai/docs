@@ -36,7 +36,7 @@ Einmal konfiguriert, hat ein Agent eine feste **Agent-ID** (eine UUID), mit der 
     Klicke auf **Neuer Agent** und gib ihm einen Namen. Sobald der Name steht, wird der Agent angelegt. Ab dann speichert der Editor jede Änderung automatisch. Wähle danach den gewünschten Avatar aus. Deine verfügbaren Avatare stammen aus den `.hvia`-Dateien, die mit deiner Lizenz ausgestellt wurden.
   </Step>
   <Step title="Stimme und Persona konfigurieren">
-    Wähle eine Stimme für die Sprachausgabe und schreibe die Anweisungen des Agenten (System-Prompt). Die Anweisungen bestimmen Ton, Wissen und Verhalten des Agenten während einer Konversation. Du kannst sie selbst ins Formular schreiben oder dich vom [Guide](#guide) führen lassen. Eine Standardstimme ist bereits vorausgewählt — eine Stimme muss gewählt sein, damit der Agent spricht.
+    Wähle eine Stimme für die Sprachausgabe und schreibe die Anweisungen des Agenten (System-Prompt). Die Anweisungen bestimmen Ton, Wissen und Verhalten des Agenten während einer Konversation. Du kannst sie selbst ins Formular schreiben oder dich vom [Guide](#guide) führen lassen. Wie gute Anweisungen aussehen, steht unter [Agenten prompten](/de/agents/prompting). Eine Standardstimme ist bereits vorausgewählt — eine Stimme muss gewählt sein, damit der Agent spricht.
   </Step>
   <Step title="Testen">
     Klicke unten auf **Agent testen** und starte ein Testgespräch, um zu prüfen, ob der Avatar spricht und wie erwartet antwortet.
@@ -97,7 +97,8 @@ Der Agent braucht vorher einen Namen.
 Der Bereich **Advanced** ist standardmäßig zugeklappt. Er enthält die
 **Avatar ID**, die Modelle für Spracherkennung (**STT**) und Antworten
 (**LLM**), das **Turn-Taking** und **Tools**. Für die meisten Agenten passen
-die [Standardwerte](#standards-f%C3%BCr-neue-agenten).
+die [Standardwerte](#standards-f%C3%BCr-neue-agenten). Jedes Feld erklärt die Seite
+[Advanced](/de/agents/advanced).
 
 ## Einen Agent konfigurieren
 
@@ -108,8 +109,8 @@ die [Standardwerte](#standards-f%C3%BCr-neue-agenten).
 | **Name** | Interne Bezeichnung des Agenten in deinem Dashboard. |
 | **Avatar** | Der `.hvia`-Avatar, den der Agent rendert. |
 | **Stimme** | Die Text-to-Speech-Stimme für gesprochene Antworten. |
-| **Modell** | Das ElevenLabs-Sprachmodell, mit dem die Stimme erzeugt wird — siehe [Sprachmodell wählen](#sprachmodell-w%C3%A4hlen). |
-| **Anweisungen** | Der System-Prompt, der Persona und Verhalten des Agenten prägt. |
+| **Modell** | Das ElevenLabs-Sprachmodell, mit dem die Stimme erzeugt wird — siehe [Sprachmodell wählen](/de/agents/advanced#sprachmodell-w%C3%A4hlen). |
+| **Anweisungen** | Der System-Prompt, der Persona und Verhalten des Agenten prägt — siehe [Agenten prompten](/de/agents/prompting). |
 | **Sprache** | Standardsprache für Konversation und Oberfläche. |
 | **Einbettung** | Ob der Agent per `<iframe>` eingebettet werden darf — und auf welchen Origins. |
 | **Kiosk** | Eigenständige Vollbild-Seite für Displays (Kiosk). Für jeden Agenten verfügbar; URL und QR-Code findest du im Abschnitt **Bereitstellung**. |
@@ -122,47 +123,12 @@ die [Standardwerte](#standards-f%C3%BCr-neue-agenten).
   Der direkte Link (`/agent/AGENT_ID`) und der [Kiosk](/de/agents/kiosk) sind für jeden Agenten erreichbar. Behandle die Agent-ID deshalb wie einen öffentlichen Link. Nur das Einbetten per iframe musst du eigens freigeben — samt der Origins, auf denen es erlaubt ist.
 </Note>
 
-### Sprachmodell wählen
+### Stimme, Modelle und Turn-Taking
 
-Unter **Stimme** lässt sich zusätzlich das ElevenLabs-Modell wählen, das die
-Sprachausgabe erzeugt. Alle angebotenen Modelle funktionieren mit eigenen
-Instant-Voice-Clones (Voice ID).
-
-| Modell | Latenz | Sprachen | Wann sinnvoll |
-|---|---|---|---|
-| **v4 Turbo** (Standard) | ~100 ms | 90+ | Voreinstellung für neue Agenten — sehr ausdrucksstark und schnell. |
-| **Flash v2.5** | ~75 ms | 32 | Niedrigste Latenz, wenn Ausdruck zweitrangig ist. |
-| **v3 Conversational** | ~280 ms | 70+ | Ausdrucksstark, aber langsamer als v4 Turbo. |
-| **v4** | ~550 ms | 90+ | Nur zum Vergleichen — für Live-Gespräche zu langsam. |
-| **Flash v2** | ~75 ms | nur Englisch | Rein englische Agenten. |
-| **Multilingual v2** | höher | 29 | Hohe Klangqualität, wenn Latenz zweitrangig ist. |
-| **Turbo v2.5** | ~250 ms | 32 | Das Modell älterer Agenten. Gleiche Stimme wie Flash v2.5, nur langsamer; ElevenLabs empfiehlt den Wechsel. |
-
-### Voice Settings
-
-Unter **Voice Settings** stellst du **Stability**, **Similarity** und
-**Speed** per Schieberegler ein. Über jedem Regler steht der Haken
-**Standard der Stimme**. Ist er gesetzt, wird der Wert nicht mitgeschickt und
-ElevenLabs nutzt die Einstellung der Stimme. Entferne den Haken, um den Regler
-freizugeben. Er startet dann bei den ElevenLabs-Standards: Stability `0.5`,
-Similarity `0.75`, Speed `1.0`.
-
-Welche Regler erscheinen, hängt vom Modell ab:
-
-| Modell | Stability | Similarity | Speed |
-|---|---|---|---|
-| **v4 Turbo**, **v4** | stufenlos | stufenlos | — |
-| **v3 Conversational** | nur `0` (Creative), `0.5` (Natural), `1` (Robust) | — | — |
-| alle übrigen | stufenlos | stufenlos | 0.7–1.2 |
-
-<Note>
-  Die Regler passen sich automatisch an, sobald du das Modell wechselst: nicht
-  unterstützte verschwinden, und bei v3 wird ein Stability-Wert dazwischen auf
-  das nächste Preset gerundet.
-</Note>
-
-Neue Agenten starten mit **v4 Turbo**. Bestehende Agenten behalten ihr Modell,
-bis du es selbst umstellst.
+Das ElevenLabs-Modell der Stimme, die **Voice Settings**, das Sprachmodell (LLM), die
+Spracherkennung und das Turn-Taking beschreibt die Seite [Advanced](/de/agents/advanced):
+[Sprachmodell wählen](/de/agents/advanced#sprachmodell-w%C3%A4hlen),
+[Voice Settings](/de/agents/advanced#voice-settings).
 
 ### Standards für neue Agenten
 

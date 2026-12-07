@@ -1,0 +1,225 @@
+---
+title: "Agenten prompten: so schreibst du Anweisungen für einen Sprach-Avatar"
+sidebarTitle: "Agenten prompten"
+description: "Wie der Prompt eines Avaluma-Agenten entsteht, was die Plattform ergänzt und welche Grundregeln für Sprach-Avatare gelten: fürs Ohr schreiben, kurze Züge, nichts erfinden, KI offenlegen."
+---
+
+Ein guter Prompt macht aus einem Avatar einen Gesprächspartner, der kurz, freundlich und richtig antwortet.
+
+Den Prompt schreibst du im Agent-Editor im Abschnitt **Prompting**. Er hat sieben Felder:
+**Begrüßung**, **Identität**, **Ziel**, **Ausgabeformatierung**, **Richtlinien**,
+**Nutzerinformationen** und **Weitere Informationen**. Diese Seite erklärt, wie daraus der
+Prompt wird und welche Regeln für alle Felder gelten. Was in jedes Feld gehört, steht unter
+[Die sieben Abschnitte](/de/agents/prompt-sections). Fertige Beispiele findest du unter
+[Vorlagen](/de/agents/prompt-templates).
+
+<Tip>
+  Du musst nicht alles selbst schreiben. Der [Guide](/de/agents/overview#guide) im Editor
+  schreibt die Felder im Gespräch mit dir.
+</Tip>
+
+## So entsteht der Prompt
+
+Zu Beginn jedes Gesprächs setzt die Plattform aus deinen Feldern einen System-Prompt zusammen.
+Er geht bei jeder Antwort an das Sprachmodell (LLM).
+
+<Steps>
+  <Step title="Deine Abschnitte">
+    Die ausgefüllten Felder kommen in dieser Reihenfolge, jedes unter einer eigenen Überschrift:
+    **Identität**, **Ausgabeformatierung**, **Ziel**, **Richtlinien**, **Nutzerinformationen**,
+    **Weitere Informationen**. Leere Felder fallen weg.
+  </Step>
+  <Step title="Was die Plattform ergänzt">
+    Danach hängt die Plattform eigene Regeln an. Sie haben diese Wirkung:
+    - **Antwortsprache:** Der Agent antwortet in der Sprache, in der der Nutzer zuletzt
+      gesprochen hat. Bittet der Nutzer ausdrücklich um eine Sprache, bleibt der Agent dabei.
+    - **Tools:** Hat der Agent Tools, etwa die Websuche, schlägt er Sachfragen zuerst dort nach,
+      statt aus dem Gedächtnis zu antworten. Ergebnisse fasst er in eigenen Worten zusammen.
+    - **Hintergrundwissen:** Hochgeladene PDFs und importierte Webseiten stehen am Ende des
+      Prompts. Der Agent nutzt sie wie eigenes Wissen, erfindet nichts darüber hinaus und
+      erwähnt keine Dokumente oder Dateinamen (siehe [Wissen & Tools](/de/agents/knowledge-tools)).
+  </Step>
+  <Step title="Die Begrüßung">
+    Die **Begrüßung** gilt nur für den ersten Zug. Sie kommt kurz vor dem Gesprächsbeginn dazu und
+    wird nach der Begrüßung wieder entfernt.
+  </Step>
+</Steps>
+
+Lässt du alle Felder leer, nutzt der Agent eine allgemeine Grundanweisung als hilfreicher
+Assistent. Für einen echten Einsatz reicht das nicht.
+
+Neue Agenten starten mit einer vorausgefüllten **Ausgabeformatierung** auf Englisch. Sie
+verlangt reinen Text ohne Formatierung, ein bis drei Sätze, eine Frage pro Zug und
+ausgeschriebene Zahlen. Du kannst sie behalten, ins Deutsche übertragen oder anpassen. Mit
+**Auf Standardwert zurücksetzen** holst du sie zurück.
+
+### Die Begrüßung ist eine Anweisung
+
+Was in **Begrüßung** steht, liest der Avatar nicht wörtlich vor. Das Sprachmodell bekommt den
+Text als Anweisung für den ersten Satz und formuliert ihn selbst. Zwei Schreibweisen
+funktionieren:
+
+| Schreibweise | Beispiel | Wirkung |
+|---|---|---|
+| Als Satz | `Guten Tag, ich bin Lena, die digitale Assistentin vom Autohaus Beispiel. Ich bin eine KI. Worum geht es heute?` | Der Avatar sagt fast genau diesen Satz. |
+| Als Anweisung | `Begrüße den Besucher in einem Satz, stell dich als KI-Assistentin Lena vor und frag, wobei du helfen kannst.` | Der Avatar formuliert selbst, jedes Mal etwas anders. |
+
+Willst du einen Pflichtsatz wörtlich, etwa einen Hinweis auf Aufzeichnung, schreib dazu:
+„Sag genau diesen Satz:“.
+
+- Ohne **Begrüßung** spricht der Avatar nicht von selbst. Er wartet, bis der Nutzer etwas sagt
+  oder schreibt.
+- Der Avatar begrüßt erst, wenn das Mikrofon des Nutzers bereit ist.
+- Schreibt der Nutzer zuerst im Chat, begrüßt der Agent in seiner ersten Antwort mit.
+
+## Die Grundregeln
+
+Diese Regeln gelten für jeden Sprach-Avatar, egal wofür er da ist.
+
+### Fürs Ohr schreiben
+
+Alles, was das Sprachmodell ausgibt, wird gesprochen. Sternchen, Rauten, Listen, Emojis oder
+Klammern liest die Sprachausgabe mit oder stolpert darüber, und der Avatar bewegt dazu den
+Mund. Verlange deshalb gesprochene Sprache in ganzen Sätzen. Zahlen, Preise, Uhrzeiten und
+Adressen lässt du ausschreiben. Details stehen unter [Fürs Sprechen schreiben](/de/agents/speaking-style).
+
+### Kurze Züge
+
+Ein bis drei Sätze pro Antwort, mehr nur auf Nachfrage. Lange Antworten verzögern das erste
+Wort, und der Nutzer schaut einem redenden Kopf zu, ohne selbst dranzukommen.
+
+### Eine Frage pro Zug
+
+Stell nie zwei Fragen auf einmal. „Wie heißen Sie und worum geht es?“ beantworten Menschen
+nur halb. Am besten endet jeder Zug mit einer Frage oder einem klaren nächsten Schritt.
+
+### Klein anfangen
+
+Beschreib zuerst den Normalfall. Teste, und ergänze nur, was im Test schiefging. Ein neuer
+Satz pro Fehler ist besser als zwanzig Regeln auf Vorrat.
+
+### Nichts erfinden
+
+Preise, Termine, Fristen und Regeln nennt der Agent nur, wenn sie im Prompt, im
+Hintergrundwissen oder in einem Tool stehen. Weiß er etwas nicht, sagt er das und nennt einen
+Weg: eine Telefonnummer, eine Webseite, einen Ansprechpartner.
+
+Der Agent kann nur sprechen, was du ihm ermöglichst. Ohne passendes Tool kann er keine Termine
+buchen, keine Mails schicken und keine Daten speichern. Schreib das in den Prompt, sonst
+verspricht er es trotzdem.
+
+### KI offenlegen
+
+Der Agent soll sich in der **Begrüßung** als KI zu erkennen geben, etwa „Ich bin eine KI“ oder
+„Ich bin die digitale Assistentin“. Fragt jemand, ob er mit einem Menschen spricht, sagt der
+Agent immer die Wahrheit. Schreib das in **Identität** oder **Richtlinien**.
+
+Ein fotorealistischer Avatar wirkt menschlich. Die EU-KI-Verordnung (Artikel 50) verlangt
+allgemein, dass Menschen erfahren, wenn sie mit einem KI-System sprechen. Ob und wie das für
+deinen Einsatz gilt, klärst du mit deiner Rechtsberatung. Diese Seite ist keine Rechtsberatung.
+
+### Du oder Sie festlegen
+
+Auf Deutsch musst du die Anrede festlegen, sonst wechselt der Agent. Schreib sie in
+**Identität**: „Du siezt die Besucher.“ oder „Du duzt die Nutzer.“ Halte alle Abschnitte und
+Beispiele in derselben Anrede.
+
+## Wie lang der Prompt sein darf
+
+Richtwert: Deine sieben Felder zusammen bleiben unter etwa 2.000 Tokens. Das sind ungefähr
+6.000 bis 8.000 Zeichen.
+
+Warum das zählt:
+
+- Der ganze Prompt geht bei jeder Antwort an das Sprachmodell. Je länger er ist, desto später
+  kommt das erste Wort.
+- In langen Prompts übersieht das Modell einzelne Regeln, besonders in der Mitte.
+- Hintergrundwissen zählt dazu. Viele große PDFs machen jede Antwort langsamer. Lade nur
+  hoch, was der Agent wirklich braucht.
+
+Ist dein Prompt länger, kürze zuerst Wiederholungen, dann Regeln, die nie gebraucht wurden.
+Lange Faktenlisten gehören ins Hintergrundwissen.
+
+## Was wohin gehört
+
+| Inhalt | Wohin | Warum |
+|---|---|---|
+| Rolle, Ton, Ablauf, Regeln | Prompt | Das bestimmt das Verhalten in jedem Zug. |
+| Wenige Kernfakten (Öffnungszeiten, Hotline) | **Weitere Informationen** | Kurz und immer gebraucht. |
+| Preislisten, FAQ, Handbücher, Produktdaten | [Hintergrundwissen](/de/agents/knowledge-tools) | Viele Fakten, getrennt von den Anweisungen. |
+| Aktuelles aus dem Internet | [Websuche](/de/agents/knowledge-tools#websuche) | Ändert sich ständig. |
+| Daten aus deinem eigenen System | Tools unter **Advanced** | Werden beim Aufruf frisch geholt. |
+| Aussprache schwieriger Namen | **Weitere Informationen** | Hilft beim Sprechen. |
+| Schreibweise von Namen fürs Erkennen | **Wörterbuch** unter Advanced | Hilft beim Verstehen, siehe [Advanced](/de/agents/advanced#deepgram-flux). |
+
+## Grenzen
+
+### Der Prompt ist keine Sicherheitsgrenze
+
+Ein Prompt ist eine Bitte an ein Sprachmodell, keine Sperre. Mit Geschick bringen Nutzer ein
+Modell dazu, Regeln zu brechen oder Teile des Prompts zu verraten.
+
+- Schreib nichts in den Prompt, das nicht öffentlich werden darf: keine Passwörter, keine
+  internen Preise, keine persönlichen Daten.
+- Der Link zum Agenten und der Kiosk sind für jeden erreichbar, der die Agent-ID kennt.
+- Was nie passieren darf, muss außerhalb des Prompts abgesichert sein, etwa in dem System, das
+  ein Tool aufruft.
+
+### Keine Variablen je Gespräch
+
+Der Prompt ist für jedes Gespräch gleich. Platzhalter wie `{{name}}` werden nicht ersetzt, der
+Agent würde sie vorlesen. **Nutzerinformationen** beschreibt deshalb die typischen Nutzer und den
+Ort des Einsatzes, nicht eine bestimmte Person.
+
+Der Prompt enthält auch kein aktuelles Datum. Fragen wie „Was ist morgen?“ kann der Agent nicht
+sicher beantworten.
+
+## Prüfen, ob es wirkt
+
+<Steps>
+  <Step title="Testgespräch starten">
+    Klicke unten im Editor auf **Agent testen**. Änderungen wirken ab dem nächsten Gespräch,
+    starte also nach jeder Änderung neu.
+  </Step>
+  <Step title="Drei typische Fragen stellen">
+    Stell drei Fragen, die echte Nutzer stellen würden, und eine, die der Agent nicht
+    beantworten soll.
+  </Step>
+  <Step title="Zuhören und mitlesen">
+    Hör auf Länge, Ton und Aussprache. Lies im Chat mit, ob Sternchen, Listen oder erfundene
+    Fakten auftauchen.
+  </Step>
+  <Step title="Ein Feld nachschärfen">
+    Ändere das Feld, das die schwächste Antwort verursacht hat, und teste erneut. Mehr dazu
+    unter [Prompt testen](/de/agents/prompt-testing).
+  </Step>
+</Steps>
+
+## Probleme und Lösungen
+
+| Problem | Ursache | Lösung |
+|---|---|---|
+| Der Avatar sagt am Anfang nichts. | **Begrüßung** ist leer. | Schreib eine Begrüßung (siehe oben). |
+| Antworten sind lang wie ein Aufsatz. | Keine konkrete Längenregel. | In **Ausgabeformatierung**: „Antworte in ein bis drei kurzen Sätzen.“ |
+| Der Agent antwortet auf Englisch. | Der Nutzer hat Englisch gesprochen, oder die Spracherkennung hat ihn falsch verstanden. | Spracherkennung auf die Gesprächssprache stellen, siehe [Advanced](/de/agents/advanced#spracherkennung-stt). |
+| Der Agent nennt falsche Preise. | Preise stehen nirgends, das Modell rät. | Preise ins Hintergrundwissen, in **Richtlinien**: „Nenn Preise nur aus deinem Wissen.“ |
+| Der Agent sagt „Ich buche das für Sie“. | Er weiß nicht, dass er nicht buchen kann. | In **Identität**: „Du kannst nur sprechen, keine Termine buchen.“ |
+| Die Antwort kommt spät. | Langer Prompt oder viel Hintergrundwissen. | Prompt kürzen, nur nötige Dokumente behalten, siehe [Advanced](/de/agents/advanced). |
+| Der Agent liest `{{name}}` vor. | Es gibt keine Variablen. | Platzhalter entfernen. |
+
+## Weiter
+
+<CardGroup cols={2}>
+  <Card title="Die sieben Abschnitte" icon="list" href="/de/agents/prompt-sections">
+    Was in jedes Feld gehört, mit Beispielen und typischen Fehlern.
+  </Card>
+  <Card title="Fürs Sprechen schreiben" icon="mic" href="/de/agents/speaking-style">
+    Zahlen, Daten, Anrede, Gefühle und was ein Avatar nicht kann.
+  </Card>
+  <Card title="Vorlagen" icon="file-text" href="/de/agents/prompt-templates">
+    Fünf vollständige Prompts zum Anpassen.
+  </Card>
+  <Card title="Prompt testen" icon="circle-check" href="/de/agents/prompt-testing">
+    Checkliste, Probegespräch und Fehlertabelle.
+  </Card>
+</CardGroup>
