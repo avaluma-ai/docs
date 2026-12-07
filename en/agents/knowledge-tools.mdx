@@ -1,7 +1,7 @@
 ---
 title: "Knowledge & tools: PDFs, websites, web search and transfer"
 sidebarTitle: "Knowledge & tools"
-description: "Give your agent PDFs and websites as background knowledge, turn on web search, and transfer an agent to another Avaluma account."
+description: "Give your agent PDFs and websites as background knowledge, turn on web search, set up tools such as HTTP Request and train departures, and transfer an agent to another Avaluma account."
 ---
 
 What your agent knows beyond its instructions is set in the agent editor, in the
@@ -91,6 +91,66 @@ under **Web search** with the **Web search** checkbox. It is off by default.
 Web search works with all language models except OpenAI Realtime. With the
 default model `gemma-4-31b-it` and with Cerebras, GPT-5.4 mini runs the search
 in the background; a search then takes a few seconds before the agent answers.
+
+## Tools
+
+Tools let the agent fetch information during a conversation that is not in
+its prompt. You add them under **Advanced** in the **Tools** section with
+**Add tool**.
+
+Every tool needs a **name** (allowed: a–z, A–Z, `_`, `-`) and a
+**description**. The language model decides whether to call a tool based on
+its description alone. So write down when and what for, for example “Use this
+tool when someone asks about the status of an order.” Also state in the prompt
+under **Goal** or **Guardrails** what the agent says when a tool returns
+nothing, and that it does not make anything up then.
+
+With **Notify user when called** the avatar says a short sentence before it
+waits for the result, such as “One moment, let me check.” This helps with
+tools that take a few seconds.
+
+### HTTP Request
+
+Calls a fixed address and passes the response to the model, for example JSON
+from your own API.
+
+| Field | Meaning |
+|---|---|
+| **Method** | GET, POST, PUT, DELETE or PATCH. |
+| **URL** | The full address. Required. |
+| **Headers** | Name and value, for example for an API key. |
+
+The model passes no parameters: every call goes to the same URL with the same
+headers. The tool therefore suits data that changes but does not depend on
+the question, such as a current status or today's opening hours. The response
+is cut off after 20,000 characters, and the call stops after 15 seconds
+without a response. **Test** shows in the editor what the address returns.
+
+### Train departures (DB)
+
+Looks up Deutsche Bahn departures at a station in Germany. The model names the
+station and optionally a line (`RE4`, `S1`, `ICE`), direction, date and time.
+Without a time, the next two hours apply. The response contains departure
+time, line, destination, platform, delays and cancellations, at most eight
+departures.
+
+Name and description are filled in when you add the tool. You do not need an
+API key. The tool cannot work out connections with changes, arrival times or
+travel duration.
+
+### Document (RAG) and Document (CAG)
+
+Both tools answer questions from PDFs you upload to the tool. Unlike the
+[documents in background knowledge](#documents-as-knowledge-pdf), they are not
+added to the prompt but only queried when the model calls the tool.
+
+| Tool | How it works | Good for |
+|---|---|---|
+| **Document (RAG)** | Searches the PDFs for the best-matching passages. **Number of results** sets how many, the **similarity threshold (0–1)** how similar they must be to the question. | Large document collections. If nothing comes back, the threshold is often too high. |
+| **Document (CAG)** | Passes the full text of all the tool's PDFs to a small model (default `gpt-5-nano`) that answers the question. **Max context tokens** limits the text. The description needs at least 30 characters. | Medium amounts that would make the prompt too long. |
+
+What fits on a few pages and is needed in almost every conversation is better
+placed in background knowledge: the agent then knows it without a detour.
 
 ## Transfer an agent
 

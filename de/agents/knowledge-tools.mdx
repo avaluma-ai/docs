@@ -1,7 +1,7 @@
 ---
 title: "Wissen & Tools: PDFs, Webseiten, Websuche und Übertragen"
 sidebarTitle: "Wissen & Tools"
-description: "Gib deinem Agenten PDFs und Webseiten als Hintergrundwissen, schalte die Websuche ein und übertrage einen Agenten an ein anderes Avaluma-Konto."
+description: "Gib deinem Agenten PDFs und Webseiten als Hintergrundwissen, schalte die Websuche ein, richte Tools wie HTTP Request und Bahn-Abfahrten ein und übertrage einen Agenten an ein anderes Avaluma-Konto."
 ---
 
 Was dein Agent über seine Anweisungen hinaus weiß, legst du im Agent-Editor im
@@ -96,6 +96,68 @@ Die Websuche funktioniert mit allen Sprachmodellen außer OpenAI Realtime. Beim
 Standardmodell `gemma-4-31b-it` und bei Cerebras übernimmt im Hintergrund
 GPT-5.4 mini die Suche; eine Suche dauert dann einige Sekunden, bevor der Agent
 antwortet.
+
+## Tools
+
+Mit Tools holt sich der Agent im Gespräch Informationen, die nicht im Prompt
+stehen. Du legst sie unter **Advanced** im Abschnitt **Tools** mit **Tool
+hinzufügen** an.
+
+Jedes Tool braucht einen **Namen** (erlaubt: a–z, A–Z, `_`, `-`) und eine
+**Beschreibung**. Das Sprachmodell entscheidet allein anhand der Beschreibung,
+ob es ein Tool aufruft. Schreib deshalb hinein, wann und wofür es dran ist,
+zum Beispiel „Nutze das Tool, wenn nach dem Status einer Bestellung gefragt
+wird.“ Halte zusätzlich im Prompt unter **Ziel** oder **Richtlinien** fest,
+was der Agent sagt, wenn ein Tool nichts liefert, und dass er dann nichts
+erfindet.
+
+Mit **Nutzer beim Aufruf informieren** sagt der Avatar kurz Bescheid, bevor er
+auf das Ergebnis wartet, etwa „Einen Moment, ich schaue nach.“ Das ist bei
+Tools sinnvoll, die einige Sekunden brauchen.
+
+### HTTP Request
+
+Ruft eine feste Adresse auf und gibt dem Modell die Antwort, etwa JSON aus
+deiner eigenen API.
+
+| Feld | Bedeutung |
+|---|---|
+| **Methode** | GET, POST, PUT, DELETE oder PATCH. |
+| **URL** | Die vollständige Adresse. Pflichtfeld. |
+| **Headers** | Name und Wert, zum Beispiel für einen API-Schlüssel. |
+
+Das Modell übergibt keine Parameter: Jeder Aufruf geht an dieselbe URL mit
+denselben Headern. Das Tool eignet sich also für Daten, die sich ändern, aber
+nicht von der Frage abhängen, etwa einen aktuellen Status oder heutige
+Öffnungszeiten. Die Antwort wird nach 20.000 Zeichen abgeschnitten, nach
+15 Sekunden ohne Antwort bricht der Aufruf ab. Mit **Testen** siehst du im
+Editor, was die Adresse zurückgibt.
+
+### Bahn-Abfahrten (DB)
+
+Sucht Abfahrten der Deutschen Bahn an einem Bahnhof in Deutschland. Das Modell
+nennt den Bahnhof und optional Linie (`RE4`, `S1`, `ICE`), Richtung, Datum und
+Uhrzeit. Ohne Zeitangabe gelten die nächsten zwei Stunden. Die Antwort enthält
+Abfahrtszeit, Linie, Ziel, Gleis, Verspätungen und Ausfälle, höchstens acht
+Abfahrten.
+
+Name und Beschreibung sind beim Anlegen schon ausgefüllt. Einen API-Schlüssel
+brauchst du nicht. Verbindungen mit Umstieg, Ankunftszeiten und Fahrtdauer
+kann das Tool nicht berechnen.
+
+### Dokument (RAG) und Dokument (CAG)
+
+Beide Tools beantworten Fragen aus PDFs, die du am Tool hochlädst. Anders als
+die [Dokumente im Hintergrundwissen](#dokumente-als-wissen-pdf) landen sie
+nicht im Prompt, sondern werden nur abgefragt, wenn das Modell das Tool ruft.
+
+| Tool | So arbeitet es | Gut für |
+|---|---|---|
+| **Dokument (RAG)** | Sucht die passendsten Abschnitte in den PDFs. **Anzahl Ergebnisse** legt fest, wie viele, die **Ähnlichkeitsschwelle (0–1)**, wie ähnlich sie der Frage sein müssen. | Große Dokumentmengen. Kommt nichts zurück, ist die Schwelle oft zu hoch. |
+| **Dokument (CAG)** | Gibt den Volltext aller PDFs des Tools an ein kleines Modell (Standard `gpt-5-nano`), das die Frage beantwortet. **Max. Kontext-Tokens** begrenzt den Text. Die Beschreibung braucht mindestens 30 Zeichen. | Mittlere Mengen, die den Prompt zu lang machen würden. |
+
+Was in wenigen Seiten Platz hat und in fast jedem Gespräch gebraucht wird,
+gehört besser ins Hintergrundwissen: Der Agent kennt es dann ohne Umweg.
 
 ## Agent übertragen
 
