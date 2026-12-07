@@ -1,0 +1,211 @@
+---
+title: "Der Guide: einen Agenten im Gespräch bauen, prüfen und testen"
+sidebarTitle: "Guide"
+description: "Was der Guide im Agent-Editor kann: durch die Seite führen, Einstellungen erklären und setzen, den Prompt schreiben, Prompt und Einstellungen prüfen, ein Probegespräch führen und Änderungen rückgängig machen. Dazu, was er nie tut und was er nicht sieht."
+---
+
+Der Guide ist ein Avatar im Agent-Editor, mit dem du deinen Agenten im Gespräch baust.
+
+Du sagst, was dein Agent tun soll. Der Guide stellt Fragen, schreibt den Prompt, setzt
+Einstellungen, prüft das Ergebnis und probiert den Agenten aus. Du kannst jederzeit selbst
+eingreifen oder nur eine einzelne Frage stellen, etwa zu einer Einstellung.
+
+## Den Guide starten
+
+<Steps>
+  <Step title="Agent anlegen">
+    Gib dem Agenten einen Namen. Ohne Namen startet der Guide nicht.
+  </Step>
+  <Step title="Guide starten">
+    Klicke unten rechts im Editor auf **Guide starten**. Denselben Knopf gibt es im Abschnitt
+    **Prompting**. Läuft gerade ein Upload oder Import im **Hintergrundwissen**, warte, bis er
+    fertig ist.
+  </Step>
+  <Step title="Mikrofon erlauben">
+    Der Browser fragt nach dem Mikrofon. Erlaube es, dann begrüßt dich der Guide.
+  </Step>
+</Steps>
+
+Während des Gesprächs:
+
+- Mit dem Strich in der Kopfleiste verkleinerst du den Guide, das Gespräch läuft weiter. Mit
+  dem Kreuz beendest du es.
+- Die Felder im Abschnitt **Prompting** sind gesperrt, solange der Guide läuft. Ein Feld, das er
+  geändert hat, leuchtet kurz auf.
+- Hochladen, Importieren und Löschen im **Hintergrundwissen** ist gesperrt.
+- Nach dem Gespräch kannst du alle Felder wieder selbst bearbeiten.
+
+## Was der Guide kann
+
+### Durch die Seite führen
+
+- **Zeigen:** Der Guide scrollt zu dem, worüber ihr sprecht, klappt Bereiche wie **Advanced**,
+  **Website-Einbettung** oder **Kiosk** auf und hebt es kurz hervor. Markiert wird das
+  Kleinste, das passt: bei einem Abschnitt die Überschrift, bei einem Block die Karte, bei einer
+  Einstellung das Feld.
+- **Suchen:** Du musst den Namen einer Einstellung nicht kennen. Beschreib, was du suchst,
+  etwa „wo stelle ich ein, wie lange er wartet?“.
+- **Erklären:** Zu jeder Einstellung sagt der Guide, wofür sie da ist, welche Optionen es gibt
+  und welche Grenzen gelten. Wo es passt, liest er in dieser Doku nach, in der Sprache der Seite.
+
+### Den Prompt schreiben
+
+Baust du einen Agenten neu, geht der Guide so vor:
+
+<Steps>
+  <Step title="Zweck klären">
+    Er fragt, was der Agent tun soll.
+  </Step>
+  <Step title="Interview">
+    Er fragt nacheinander nach Einsatzort, Zielgruppe, Du oder Sie, Ziel und Ablauf des
+    Gesprächs, was bei Unwissen gilt, wie das Gespräch endet und welches Wissen der Agent
+    braucht. Eine Frage pro Zug.
+  </Step>
+  <Step title="Abschnitte schreiben">
+    Er schlägt eine passende [Vorlage](/de/agents/prompt-templates) vor oder entwirft selbst.
+    Jeden Abschnitt fasst er vorher kurz zusammen und schreibt ihn erst, wenn du zustimmst.
+  </Step>
+  <Step title="Einstellungen setzen">
+    Sprache, Stimme, Spracherkennung und Namen aus dem Prompt im **Wörterbuch**.
+  </Step>
+  <Step title="Prüfen und ausprobieren">
+    Er prüft Prompt und Einstellungen und führt ein Probegespräch (siehe unten).
+  </Step>
+  <Step title="Zusammenfassen">
+    Am Ende nennt er, was du noch selbst tun musst, etwa die Einbettung freigeben oder
+    Dokumente hochladen.
+  </Step>
+</Steps>
+
+Willst du zwischendurch etwas anderes, folgt er dir und kommt später zurück. Lange Prompts liest
+er nicht vor, er fasst sie zusammen. Was in die einzelnen Felder gehört, steht unter
+[Die sieben Abschnitte](/de/agents/prompt-sections).
+
+### Einstellungen setzen
+
+Der Guide setzt Einstellungen, sobald du dich entschieden hast: Name, Avatar, Stimme, Sprache,
+Websuche und die Optionen für Link, Einbettungs-Code und Kiosk. Der Editor speichert sie wie
+deine eigenen Eingaben automatisch.
+
+In **Advanced** ändert er Sprachmodell, Spracherkennung, **Wörterbuch** und Turn-Taking nur,
+wenn du ausdrücklich zustimmst. Vorher sagt er, was sich mit ändert. Ein Wechsel der
+Spracherkennung setzt zum Beispiel Modell, Sprache und **Wörterbuch** auf die Standards zurück
+(siehe [Advanced](/de/agents/advanced#spracherkennung-stt)). Danach sagt er, welche Werte
+verloren gegangen sind.
+
+### Prompt und Einstellungen prüfen
+
+Auf Wunsch oder am Ende des Aufbaus prüft der Guide nach festen Regeln und nennt die Hinweise
+in eigenen Worten:
+
+- **Prompt:** leere Pflichtabschnitte (**Identität**, **Ziel**), fehlende **Begrüßung**, mehr als
+  eine Frage in der Begrüßung, ein zu langer Prompt oder Abschnitt, Markdown oder Emojis in
+  Sätzen, die gesprochen werden, gemischtes Du und Sie, lange Verbotslisten und Regeln, die in
+  mehreren Abschnitten stehen.
+- **Einstellungen:** fehlender Name, eine Spracherkennung, die nur Englisch versteht, während
+  die Stimme eine andere Sprache spricht, ein zu langes **Wörterbuch** und eine freigegebene
+  Einbettung ohne erlaubte Domain.
+
+Den Rest bewertet er mit der Checkliste aus [Prompt testen](/de/agents/prompt-testing).
+
+### Probegespräch
+
+Der Guide kann deinem Agenten Fragen stellen und dir sagen, wie er antwortet und welcher
+Abschnitt nachgeschärft werden sollte. Meist stellt er drei typische Besucherfragen.
+
+- Das Probegespräch läuft als Text, ohne Stimme und ohne Avatar, mit dem Sprachmodell und dem
+  Prompt deines Agenten.
+- Es nutzt den gespeicherten Stand. Der Guide wartet, bis die Fußleiste **Gespeichert** zeigt.
+- Hintergrundwissen (Dokumente, importierte Webseiten) ist nicht dabei. Bei Agenten mit
+  Dokumenten fragt der Guide deshalb eher nach Ton und Ablauf als nach Fakten.
+- Tools werden nicht wirklich aufgerufen. Ruft der Agent eines auf, bekommt er statt echter Daten
+  nur den Hinweis, dass es im Test nicht verfügbar ist.
+- Die Zahl ist begrenzt: höchstens fünf Fragen je Guide-Gespräch und 30 je Agent und Tag.
+- Mit **Cognigy** geht es nicht, dort antwortet dein Flow statt eines Prompts.
+
+Das Probegespräch ersetzt kein echtes Gespräch. Aussprache, Pausen und Unterbrechungen hörst du
+nur mit **Agent testen**.
+
+### Rückgängig machen
+
+- **Prompt:** Der Guide stellt einen Abschnitt auf den Stand vor seiner letzten Änderung zurück.
+- **Einstellungen:** Er setzt eine Einstellung, die er geändert hat, auf den vorigen Wert.
+
+Das geht nur für Änderungen aus dem laufenden Guide-Gespräch. Nach dem Ende des Gesprächs
+änderst du selbst. Ein **Wörterbuch**, das ein Wechsel der Spracherkennung geleert hat, kann er
+nicht wiederherstellen. Darauf weist er vor dem Wechsel hin.
+
+## Was du selbst machst
+
+Manches macht der Guide nie. Er zeigt dir, wo es geht, und du klickst selbst:
+
+- die Einbettung freigeben und erlaubte Domains eintragen,
+- Logos und Dokumente hochladen und Webseiten importieren,
+- Tools anlegen,
+- etwas löschen, etwa Dokumente, Tools oder den Agenten,
+- die **Avatar ID** von Hand eintragen und **Cognigy** einrichten.
+
+Den Link zum Agenten und den Einbettungs-Code kopierst du selbst. Der Guide zeigt dir, wo sie
+stehen.
+
+## Was der Guide nicht sieht
+
+- **Metadaten:** nur die Schlüssel, nicht die Werte.
+- **Tools:** nur Name und Art, nicht URLs, Header oder andere Inhalte.
+
+Frag ihn also nicht nach diesen Werten. Was er nicht sieht, kann er auch nicht prüfen.
+
+## Beispielsätze zum Ausprobieren
+
+| Du sagst | Der Guide |
+|---|---|
+| „Ich brauche einen Empfangs-Avatar für unsere Messe.“ | fragt nach Zweck und Ablauf, schlägt eine Vorlage vor und schreibt die Abschnitte. |
+| „Zeig mir die Kiosk-URL.“ | klappt **Kiosk** auf und markiert den Link. |
+| „Was ist `flux-general-multi`?“ | erklärt die Option und wann sie passt. |
+| „Stell das ein.“ (nach der Erklärung) | fragt nach, sagt, was dabei verloren ginge, und stellt nach deiner Zustimmung um. |
+| „Prüf meinen Prompt.“ | nennt die Hinweise aus der Prüfung und was er ändern würde. |
+| „Teste den Agenten mit drei typischen Fragen.“ | führt das Probegespräch und fasst zusammen. |
+| „Mach das rückgängig.“ | stellt den zuletzt geänderten Abschnitt oder Wert wieder her. |
+| „Was muss ich noch tun?“ | nennt offene Hinweise und die Schritte, die du selbst machst. |
+
+## Prüfen, ob es wirkt
+
+<Steps>
+  <Step title="Gespeichert?">
+    Nach jeder Änderung des Guides zeigt die Fußleiste **Gespeichert**. Steht dort
+    **Nicht gespeichert:**, fehlt noch etwas, der Guide sagt dir, was.
+  </Step>
+  <Step title="Felder ansehen">
+    Beende den Guide und lies die Abschnitte im **Prompting** nach. Du kannst alles von Hand
+    nachbessern.
+  </Step>
+  <Step title="Selbst testen">
+    Starte **Agent testen** und sprich mit deinem Agenten, siehe
+    [Prompt testen](/de/agents/prompt-testing).
+  </Step>
+</Steps>
+
+## Probleme und Lösungen
+
+| Problem | Ursache | Lösung |
+|---|---|---|
+| **Guide starten** tut nichts. | Der Agent hat keinen Namen, oder ein Upload läuft noch. | Namen eintragen, Upload oder Import abwarten. |
+| Der Guide hört dich nicht. | Der Browser hat das Mikrofon blockiert. | Mikrofon in den Einstellungen der Seite erlauben und neu starten. |
+| Du kannst die Prompt-Felder nicht bearbeiten. | Sie sind gesperrt, solange der Guide läuft. | Guide beenden oder den Guide die Änderung machen lassen. |
+| Der Guide gibt die Einbettung nicht frei. | Das macht er nie. | Im Abschnitt **Bereitstellung** selbst freigeben und Domains eintragen. |
+| Das **Wörterbuch** ist leer. | Die Spracherkennung wurde gewechselt. | Begriffe neu eintragen, siehe [Advanced](/de/agents/advanced#deepgram-flux). |
+| Das Probegespräch geht nicht mehr. | Die Zahl der Probefragen ist erreicht, oder der Agent nutzt **Cognigy**. | Mit **Agent testen** weitertesten. |
+| Das Probegespräch antwortet anders als das echte Gespräch. | Ohne Hintergrundwissen und ohne echte Tool-Ergebnisse. | Fakten und Tools mit **Agent testen** prüfen. |
+| „Rückgängig“ klappt nicht. | Die Änderung stammt aus einem früheren Gespräch oder von dir. | Das Feld selbst ändern. |
+| Der Guide sagt, er kann gerade nicht nachlesen. | Die Doku war nicht erreichbar. | Er hilft mit seinem Grundwissen weiter. Später noch einmal fragen. |
+
+## Weiter
+
+<CardGroup cols={2}>
+  <Card title="Agenten prompten" icon="message-square" href="/de/agents/prompting">
+    Die Grundregeln, nach denen auch der Guide schreibt.
+  </Card>
+  <Card title="Prompt testen" icon="circle-check" href="/de/agents/prompt-testing">
+    Checkliste und Probegespräch zum Selbermachen.
+  </Card>
+</CardGroup>

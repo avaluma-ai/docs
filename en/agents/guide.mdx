@@ -1,0 +1,210 @@
+---
+title: "The guide: build, check and test an agent in a conversation"
+sidebarTitle: "Guide"
+description: "What the guide in the agent editor can do: walk you through the page, explain and set settings, write the prompt, check prompt and settings, run a test conversation and undo changes. Plus what it never does and what it cannot see."
+---
+
+The guide is an avatar in the agent editor that you build your agent with in a conversation.
+
+You say what your agent should do. The guide asks questions, writes the prompt, sets settings,
+checks the result and tries the agent out. You can step in at any time or just ask a single
+question, for example about a setting.
+
+## Start the guide
+
+<Steps>
+  <Step title="Create the agent">
+    Give the agent a name. Without a name the guide does not start.
+  </Step>
+  <Step title="Start the guide">
+    Click **Start guide** at the bottom right of the editor. The same button is in the
+    **Prompting** section. If an upload or import in **Background knowledge** is running, wait
+    until it has finished.
+  </Step>
+  <Step title="Allow the microphone">
+    The browser asks for the microphone. Allow it, and the guide greets you.
+  </Step>
+</Steps>
+
+During the conversation:
+
+- The dash in the header minimizes the guide, the conversation continues. The cross ends it.
+- The fields in the **Prompting** section are locked while the guide is running. A field it
+  has changed lights up briefly.
+- Uploading, importing and deleting in **Background knowledge** is locked.
+- After the conversation you can edit all fields yourself again.
+
+## What the guide can do
+
+### Walk you through the page
+
+- **Show:** The guide scrolls to what you are talking about, expands areas such as
+  **Advanced**, **Website embedding** or **Kiosk** and briefly highlights it. It highlights the
+  smallest thing that fits: the heading for a section, the card for a block, the field for a
+  setting.
+- **Find:** You don't need to know the name of a setting. Describe what you are looking for,
+  for example "where do I set how long it waits?".
+- **Explain:** For every setting the guide tells you what it is for, which options there are
+  and which limits apply. Where it helps, it looks things up in these docs, in the language of
+  the page.
+
+### Write the prompt
+
+When you build a new agent, the guide works like this:
+
+<Steps>
+  <Step title="Clarify the purpose">
+    It asks what the agent should do.
+  </Step>
+  <Step title="Interview">
+    It asks, one at a time, about the setting, the audience, formal or informal address, the
+    goal and flow of the conversation, what applies when the agent doesn't know something, how
+    the conversation ends and which knowledge the agent needs. One question per turn.
+  </Step>
+  <Step title="Write the sections">
+    It suggests a matching [template](/en/agents/prompt-templates) or drafts its own. It sums up
+    each section first and only writes it once you agree.
+  </Step>
+  <Step title="Set settings">
+    Language, voice, speech recognition and names from the prompt in the **Vocabulary**.
+  </Step>
+  <Step title="Check and try out">
+    It checks prompt and settings and runs a test conversation (see below).
+  </Step>
+  <Step title="Sum up">
+    At the end it tells you what you still have to do yourself, such as enabling embedding or
+    uploading documents.
+  </Step>
+</Steps>
+
+If you want something else in between, it follows you and comes back later. It doesn't read
+long prompts aloud, it sums them up. What goes into each field is covered in
+[The seven sections](/en/agents/prompt-sections).
+
+### Set settings
+
+The guide sets settings as soon as you have decided: name, avatar, voice, language, web search
+and the options for the link, the embed code and the kiosk. The editor saves them
+automatically, just like your own input.
+
+In **Advanced** it only changes the language model, speech recognition, **Vocabulary** and turn
+taking when you explicitly agree. Before that it tells you what else changes. Switching speech
+recognition, for example, resets model, language and **Vocabulary** to the defaults (see
+[Advanced](/en/agents/advanced#speech-recognition-stt)). Afterwards it tells you which values
+were lost.
+
+### Check prompt and settings
+
+On request or at the end of the build, the guide checks against fixed rules and explains the
+findings in its own words:
+
+- **Prompt:** empty required sections (**Identity**, **Goal**), a missing **Greeting**, more
+  than one question in the greeting, a prompt or section that is too long, markdown or emojis in
+  sentences that are spoken, mixed formal and informal address, long lists of prohibitions and
+  rules that appear in several sections.
+- **Settings:** a missing name, speech recognition that only understands English while the
+  voice speaks another language, a **Vocabulary** that is too long and embedding that is enabled
+  without an allowed domain.
+
+It reviews the rest with the checklist from [Testing prompts](/en/agents/prompt-testing).
+
+### Test conversation
+
+The guide can ask your agent questions and tell you how it answers and which section needs
+sharpening. It usually asks three typical visitor questions.
+
+- The test conversation runs as text, without voice and without the avatar, using your agent's
+  language model and prompt.
+- It uses the saved state. The guide waits until the footer shows **Saved**.
+- Background knowledge (documents, imported websites) is not included. For agents with
+  documents the guide therefore asks about tone and flow rather than facts.
+- Tools are not really called. If the agent calls one, it only gets a note that the tool is not
+  available in the test instead of real data.
+- The number is limited: at most five questions per guide conversation and 30 per agent and
+  day.
+- It does not work with **Cognigy**, where your flow answers instead of a prompt.
+
+The test conversation does not replace a real one. You only hear pronunciation, pauses and
+interruptions with **Test agent**.
+
+### Undo
+
+- **Prompt:** The guide restores a section to the state before its last change.
+- **Settings:** It sets a setting it has changed back to the previous value.
+
+This only works for changes from the current guide conversation. After the conversation has
+ended, you make changes yourself. A **Vocabulary** that was cleared by switching speech
+recognition cannot be restored. The guide points this out before the switch.
+
+## What you do yourself
+
+Some things the guide never does. It shows you where to do them, and you click yourself:
+
+- enable embedding and enter allowed domains,
+- upload logos and documents and import websites,
+- create tools,
+- delete anything, such as documents, tools or the agent,
+- enter the **Avatar ID** by hand and set up **Cognigy**.
+
+You copy the link to the agent and the embed code yourself. The guide shows you where they are.
+
+## What the guide cannot see
+
+- **Metadata:** only the keys, not the values.
+- **Tools:** only name and type, not URLs, headers or other content.
+
+So don't ask it about these values. What it cannot see, it cannot check either.
+
+## Example phrases to try
+
+| You say | The guide |
+|---|---|
+| "I need a reception avatar for our trade fair booth." | asks about purpose and flow, suggests a template and writes the sections. |
+| "Show me the kiosk URL." | expands **Kiosk** and highlights the link. |
+| "What is `flux-general-multi`?" | explains the option and when it fits. |
+| "Set that." (after the explanation) | asks back, tells you what would be lost and switches once you agree. |
+| "Check my prompt." | names the findings of the check and what it would change. |
+| "Test the agent with three typical questions." | runs the test conversation and sums up. |
+| "Undo that." | restores the section or value it changed last. |
+| "What do I still need to do?" | names open findings and the steps you do yourself. |
+
+## Check it worked
+
+<Steps>
+  <Step title="Saved?">
+    After every change by the guide the footer shows **Saved**. If it shows **Not saved:**,
+    something is still missing, and the guide tells you what.
+  </Step>
+  <Step title="Look at the fields">
+    End the guide and read the sections in **Prompting**. You can refine everything by hand.
+  </Step>
+  <Step title="Test it yourself">
+    Start **Test agent** and talk to your agent, see
+    [Testing prompts](/en/agents/prompt-testing).
+  </Step>
+</Steps>
+
+## Troubleshooting
+
+| Problem | Cause | Fix |
+|---|---|---|
+| **Start guide** does nothing. | The agent has no name, or an upload is still running. | Enter a name, wait for the upload or import. |
+| The guide can't hear you. | The browser blocked the microphone. | Allow the microphone in the site settings and start again. |
+| You can't edit the prompt fields. | They are locked while the guide is running. | End the guide or let the guide make the change. |
+| The guide doesn't enable embedding. | It never does. | Enable it yourself in the **Deployment** section and enter the domains. |
+| The **Vocabulary** is empty. | Speech recognition was switched. | Enter the terms again, see [Advanced](/en/agents/advanced#deepgram-flux). |
+| The test conversation stops working. | The number of test questions has been reached, or the agent uses **Cognigy**. | Keep testing with **Test agent**. |
+| The test conversation answers differently from a real one. | No background knowledge and no real tool results. | Check facts and tools with **Test agent**. |
+| "Undo" doesn't work. | The change is from an earlier conversation or was made by you. | Change the field yourself. |
+| The guide says it can't look things up right now. | The docs were not reachable. | It keeps helping with its core knowledge. Ask again later. |
+
+## Next
+
+<CardGroup cols={2}>
+  <Card title="Prompting agents" icon="message-square" href="/en/agents/prompting">
+    The ground rules the guide writes by, too.
+  </Card>
+  <Card title="Testing prompts" icon="circle-check" href="/en/agents/prompt-testing">
+    Checklist and test conversation to do yourself.
+  </Card>
+</CardGroup>
