@@ -1,0 +1,9 @@
+/* Mehrzeilige Überschriften: Das Theme setzt die Zeilenhöhe gleich der
+   Schriftgröße, Oberlängen (f, l) stoßen dann an die Zeile darüber. */
+#page-title {
+  line-height: 1.25;
+}
+#content-area h2,
+#content-area h3 {
+  line-height: 1.3;
+}
