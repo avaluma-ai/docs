@@ -36,7 +36,7 @@ Once configured, an agent has a stable **Agent ID** (a UUID) that you use to sha
     Click **New agent** and give it a name. As soon as it has a name, the agent is created. From then on the editor saves every change automatically. Then select the avatar you want it to use. Your available avatars come from the `.hvia` files issued with your license.
   </Step>
   <Step title="Configure voice and persona">
-    Choose a voice for text-to-speech and write the agent's instructions (system prompt). The instructions define the agent's tone, knowledge, and behavior during a conversation. You can write them into the form yourself or let the [guide](#guide) walk you through them. A default voice is already preselected — a voice must be selected for the agent to speak.
+    Choose a voice for text-to-speech and write the agent's instructions (system prompt). The instructions define the agent's tone, knowledge, and behavior during a conversation. You can write them into the form yourself or let the [guide](#guide) walk you through them. What good instructions look like is covered in [Prompting agents](/en/agents/prompting). A default voice is already preselected — a voice must be selected for the agent to speak.
   </Step>
   <Step title="Test">
     Click **Test agent** at the bottom and start a test conversation to confirm the avatar speaks and responds as expected.
@@ -94,7 +94,8 @@ The agent needs a name first.
 
 The **Advanced** area is collapsed by default. It holds the **Avatar ID**, the
 models for speech recognition (**STT**) and replies (**LLM**), **Turn taking**
-and **Tools**. The [defaults](#defaults-for-new-agents) fit most agents.
+and **Tools**. The [defaults](#defaults-for-new-agents) fit most agents. The
+[Advanced](/en/agents/advanced) page explains every field.
 
 ## Configure an agent
 
@@ -105,8 +106,8 @@ Open an agent to adjust its configuration at any time. Common settings include:
 | **Name** | Internal label for the agent in your dashboard. |
 | **Avatar** | The `.hvia` avatar the agent renders. |
 | **Voice** | The text-to-speech voice used for spoken replies. |
-| **Model** | The ElevenLabs speech model used to generate the voice — see [Choosing a speech model](#choosing-a-speech-model). |
-| **Instructions** | The system prompt that shapes the agent's persona and behavior. |
+| **Model** | The ElevenLabs speech model used to generate the voice — see [Choosing a speech model](/en/agents/advanced#choosing-a-speech-model). |
+| **Instructions** | The system prompt that shapes the agent's persona and behavior — see [Prompting agents](/en/agents/prompting). |
 | **Language** | Default conversation and UI language. |
 | **Embedding** | Whether the agent may be embedded via `<iframe>`, and on which origins. |
 | **Kiosk** | Standalone fullscreen page for displays (kiosk). Available for every agent; you find the URL and QR code in the **Deployment** section. |
@@ -119,45 +120,12 @@ Open an agent to adjust its configuration at any time. Common settings include:
   The direct link (`/agent/AGENT_ID`) and the [kiosk](/en/agents/kiosk) are reachable for every agent, so treat the Agent ID like a public link. Only embedding via iframe needs to be enabled separately — together with the origins it is allowed on.
 </Note>
 
-### Choosing a speech model
+### Voice, models and turn taking
 
-Under **Voice** you can also pick the ElevenLabs model that generates the
-speech. Every model offered works with your own instant voice clones (voice ID).
-
-| Model | Latency | Languages | When to use |
-|---|---|---|---|
-| **v4 Turbo** (default) | ~100 ms | 90+ | Preselected for new agents — highly expressive and fast. |
-| **Flash v2.5** | ~75 ms | 32 | Lowest latency when expressiveness is secondary. |
-| **v3 Conversational** | ~280 ms | 70+ | Expressive, but slower than v4 Turbo. |
-| **v4** | ~550 ms | 90+ | For comparison only — too slow for live conversations. |
-| **Flash v2** | ~75 ms | English only | English-only agents. |
-| **Multilingual v2** | higher | 29 | High audio quality when latency is secondary. |
-| **Turbo v2.5** | ~250 ms | 32 | The model of older agents. Same voice as Flash v2.5, only slower; ElevenLabs recommends switching. |
-
-### Voice settings
-
-Under **Voice Settings** you adjust **Stability**, **Similarity** and
-**Speed** with sliders. Each slider has a **Voice default** checkbox above it.
-While it is checked, the value is not sent and ElevenLabs uses the voice's own
-setting. Uncheck it to enable the slider; it then starts at the ElevenLabs
-defaults: stability `0.5`, similarity `0.75`, speed `1.0`.
-
-Which sliders appear depends on the model:
-
-| Model | Stability | Similarity | Speed |
-|---|---|---|---|
-| **v4 Turbo**, **v4** | continuous | continuous | — |
-| **v3 Conversational** | only `0` (Creative), `0.5` (Natural), `1` (Robust) | — | — |
-| all others | continuous | continuous | 0.7–1.2 |
-
-<Note>
-  The sliders adapt automatically once you switch the model: unsupported ones
-  disappear, and on v3 a stability value in between is rounded to the nearest
-  preset.
-</Note>
-
-New agents start on **v4 Turbo**. Existing agents keep their model until you
-change it yourself.
+The ElevenLabs model of the voice, the **Voice Settings**, the language model (LLM), speech
+recognition and turn taking are covered on the [Advanced](/en/agents/advanced) page:
+[Choosing a speech model](/en/agents/advanced#choosing-a-speech-model),
+[Voice settings](/en/agents/advanced#voice-settings).
 
 ### Defaults for new agents
 

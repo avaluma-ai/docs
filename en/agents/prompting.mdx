@@ -1,0 +1,221 @@
+---
+title: "Prompting agents: how to write instructions for a voice avatar"
+sidebarTitle: "Prompting agents"
+description: "How the prompt of an Avaluma agent is built, what the platform adds and which ground rules apply to voice avatars: write for the ear, keep turns short, never make things up, disclose the AI."
+---
+
+A good prompt turns an avatar into a conversation partner that answers briefly, warmly and correctly.
+
+You write the prompt in the agent editor, in the **Prompting** section. It has seven fields:
+**Greeting**, **Identity**, **Goal**, **Output Formatting**, **Guardrails**,
+**User Information** and **Additional Information**. This page explains how they become the
+prompt and which rules apply to all of them. What goes into each field is covered in
+[The seven sections](/en/agents/prompt-sections). Ready-made examples are in
+[Templates](/en/agents/prompt-templates).
+
+<Tip>
+  You don't have to write everything yourself. The [guide](/en/agents/overview#guide) in the
+  editor writes the fields with you in a conversation.
+</Tip>
+
+## How the prompt is built
+
+At the start of every conversation the platform assembles a system prompt from your fields. It
+goes to the language model (LLM) with every reply.
+
+<Steps>
+  <Step title="Your sections">
+    The filled-in fields come in this order, each under its own heading: **Identity**,
+    **Output Formatting**, **Goal**, **Guardrails**, **User Information**,
+    **Additional Information**. Empty fields are left out.
+  </Step>
+  <Step title="What the platform adds">
+    After that the platform appends rules of its own. They have this effect:
+    - **Reply language:** The agent replies in the language the user spoke last. If the user
+      explicitly asks for a language, the agent sticks to it.
+    - **Tools:** If the agent has tools, such as web search, it looks up factual questions there
+      first instead of answering from memory. It summarizes results in its own words.
+    - **Background knowledge:** Uploaded PDFs and imported websites sit at the end of the
+      prompt. The agent uses them like its own knowledge, makes up nothing beyond them and never
+      mentions documents or file names (see [Knowledge & tools](/en/agents/knowledge-tools)).
+  </Step>
+  <Step title="The greeting">
+    The **Greeting** only applies to the first turn. It is added just before the conversation
+    starts and removed again after the greeting.
+  </Step>
+</Steps>
+
+If you leave every field empty, the agent falls back to a generic "helpful assistant"
+instruction. That is not enough for real use.
+
+New agents start with a prefilled **Output Formatting** field. It asks for plain text without
+formatting, one to three sentences, one question at a time and spelled-out numbers. Keep it,
+adapt it or replace it. **Reset to default** brings it back.
+
+### The greeting is an instruction
+
+The avatar does not read the **Greeting** out word for word. The language model receives it as
+an instruction for the first sentence and phrases that sentence itself. Two styles work:
+
+| Style | Example | Effect |
+|---|---|---|
+| As a sentence | `Hi, I'm Lena, the digital assistant at Example Motors. I'm an AI. What brings you in today?` | The avatar says almost exactly this. |
+| As an instruction | `Greet the visitor in one sentence, introduce yourself as Lena, an AI assistant, and ask how you can help.` | The avatar phrases it itself, a little differently each time. |
+
+If you need a mandatory sentence verbatim, such as a recording notice, add: "Say exactly this
+sentence:".
+
+- Without a **Greeting** the avatar does not speak first. It waits until the user says or types
+  something.
+- The avatar only greets once the user's microphone is ready.
+- If the user types in the chat first, the agent greets as part of its first reply.
+
+## The ground rules
+
+These rules apply to every voice avatar, whatever its job.
+
+### Write for the ear
+
+Everything the language model outputs is spoken. Asterisks, hashes, bullet points, emojis and
+brackets are read out or make the voice stumble, and the avatar moves its mouth along. Ask for
+spoken language in full sentences, and have numbers, prices, times and addresses spelled out.
+Details are in [Writing for speech](/en/agents/speaking-style).
+
+### Short turns
+
+One to three sentences per reply, more only when asked. Long replies delay the first word, and
+the user ends up watching a talking head without getting a turn.
+
+### One question per turn
+
+Never ask two questions at once. People only half answer "What's your name and what can I do for
+you?". Ideally every turn ends with one question or a clear next step.
+
+### Start small
+
+Describe the normal case first. Test, and only add what went wrong in the test. One new sentence
+per real problem beats twenty rules written in advance.
+
+### Never make things up
+
+The agent only states prices, dates, deadlines and policies that are in the prompt, the
+background knowledge or a tool. When it doesn't know, it says so and offers a way forward: a
+phone number, a web page, a contact.
+
+The agent can only do what you enable. Without a matching tool it cannot book appointments, send
+emails or store data. Say so in the prompt, or it will promise these things anyway.
+
+### Disclose the AI
+
+Have the agent introduce itself as an AI in the **Greeting**, for example "I'm an AI" or "I'm the
+digital assistant". If someone asks whether they are talking to a human, the agent always tells
+the truth. Put that in **Identity** or **Guardrails**.
+
+A photorealistic avatar looks human. The EU AI Act (Article 50) generally requires that people
+are told when they interact with an AI system. Whether and how this applies to your use case is
+a question for your legal advisor. This page is not legal advice.
+
+### Formal or informal address
+
+English has no formal "you", but German, French or Spanish do. If your agent speaks such a
+language, fix the form of address in **Identity**, for example "You address users formally
+(Sie)." Otherwise the agent switches between forms. Keep all examples in the same form.
+
+## How long the prompt can be
+
+Rule of thumb: your seven fields together stay below roughly 2,000 tokens. That is about 6,000
+to 8,000 characters.
+
+Why it matters:
+
+- The whole prompt goes to the language model with every reply. The longer it is, the later the
+  first word arrives.
+- In long prompts the model overlooks individual rules, especially in the middle.
+- Background knowledge counts too. Many large PDFs make every reply slower. Upload only what the
+  agent really needs.
+
+If your prompt is longer, first cut repetitions, then rules that were never needed. Long lists
+of facts belong in background knowledge.
+
+## What goes where
+
+| Content | Where | Why |
+|---|---|---|
+| Role, tone, flow, rules | Prompt | Shapes the behavior in every turn. |
+| A few core facts (opening hours, hotline) | **Additional Information** | Short and always needed. |
+| Price lists, FAQs, manuals, product data | [Background knowledge](/en/agents/knowledge-tools) | Many facts, kept apart from instructions. |
+| Current information from the internet | [Web search](/en/agents/knowledge-tools#web-search) | Changes all the time. |
+| Data from your own system | Tools under **Advanced** | Fetched fresh on every call. |
+| Pronunciation of difficult names | **Additional Information** | Helps the agent speak. |
+| Spelling of names for recognition | **Vocabulary** under Advanced | Helps the agent understand, see [Advanced](/en/agents/advanced#deepgram-flux). |
+
+## Limits
+
+### The prompt is not a security boundary
+
+A prompt is a request to a language model, not a lock. With some effort, users can get a model
+to break rules or reveal parts of its prompt.
+
+- Don't put anything in the prompt that must not become public: no passwords, no internal
+  prices, no personal data.
+- The agent link and the kiosk are open to anyone who knows the Agent ID.
+- Anything that must never happen has to be secured outside the prompt, for example in the
+  system a tool calls.
+
+### No per-conversation variables
+
+The prompt is the same for every conversation. Placeholders such as `{{name}}` are not replaced;
+the agent would read them out. **User Information** therefore describes your typical users and
+the place of use, not one specific person.
+
+The prompt contains no current date either. The agent cannot reliably answer "What's
+tomorrow?".
+
+## Check it worked
+
+<Steps>
+  <Step title="Start a test conversation">
+    Click **Test agent** at the bottom of the editor. Changes apply from the next conversation,
+    so restart after every change.
+  </Step>
+  <Step title="Ask three typical questions">
+    Ask three questions real users would ask, plus one the agent should not answer.
+  </Step>
+  <Step title="Listen and read along">
+    Listen for length, tone and pronunciation. Read the chat to spot asterisks, lists or invented
+    facts.
+  </Step>
+  <Step title="Sharpen one field">
+    Change the field that produced the weakest answer and test again. More in
+    [Testing prompts](/en/agents/prompt-testing).
+  </Step>
+</Steps>
+
+## Troubleshooting
+
+| Problem | Cause | Fix |
+|---|---|---|
+| The avatar says nothing at the start. | **Greeting** is empty. | Write a greeting (see above). |
+| Replies are as long as an essay. | No concrete length rule. | In **Output Formatting**: "Reply in one to three short sentences." |
+| The agent switches to another language. | The user spoke that language, or speech recognition misheard them. | Set speech recognition to the conversation language, see [Advanced](/en/agents/advanced#speech-recognition-stt). |
+| The agent quotes wrong prices. | Prices are nowhere, so the model guesses. | Put prices in background knowledge; in **Guardrails**: "Only quote prices from your knowledge." |
+| The agent says "I've booked that for you". | It doesn't know it can't book. | In **Identity**: "You can only talk. You cannot book appointments." |
+| The reply comes late. | Long prompt or lots of background knowledge. | Shorten the prompt, keep only the documents you need, see [Advanced](/en/agents/advanced). |
+| The agent reads out `{{name}}`. | There are no variables. | Remove placeholders. |
+
+## Next
+
+<CardGroup cols={2}>
+  <Card title="The seven sections" icon="list" href="/en/agents/prompt-sections">
+    What goes into each field, with examples and common mistakes.
+  </Card>
+  <Card title="Writing for speech" icon="mic" href="/en/agents/speaking-style">
+    Numbers, dates, address, emotions and what an avatar cannot do.
+  </Card>
+  <Card title="Templates" icon="file-text" href="/en/agents/prompt-templates">
+    Five complete prompts to adapt.
+  </Card>
+  <Card title="Testing prompts" icon="circle-check" href="/en/agents/prompt-testing">
+    Checklist, test conversation and troubleshooting table.
+  </Card>
+</CardGroup>
