@@ -38,11 +38,6 @@ Er geht bei jeder Antwort an das Sprachmodell (LLM).
     - **Hintergrundwissen:** Hochgeladene PDFs und importierte Webseiten stehen am Ende des
       Prompts. Der Agent nutzt sie wie eigenes Wissen, erfindet nichts darüber hinaus und
       erwähnt keine Dokumente oder Dateinamen (siehe [Wissen & Tools](/de/agents/knowledge-tools)).
-    - **Sprechen:** Die Plattform kann allgemeine Regeln fürs Sprechen ergänzen, etwa ohne
-      Formatierung und in kurzen Zügen zu antworten. Widerspricht eine davon deinen Feldern,
-      gelten deine Felder.
-    - **KI-Offenlegung:** Der Agent behauptet nie, ein Mensch zu sein, und bestätigt auf Frage
-      immer, dass er eine KI ist. Das gilt für jeden Agenten und lässt sich nicht abschalten.
   </Step>
   <Step title="Die Begrüßung">
     Die **Begrüßung** gilt nur für den ersten Zug. Sie kommt kurz vor dem Gesprächsbeginn dazu und
@@ -117,9 +112,7 @@ verspricht er es trotzdem.
 
 Der Agent soll sich in der **Begrüßung** als KI zu erkennen geben, etwa „Ich bin eine KI“ oder
 „Ich bin die digitale Assistentin“. Fragt jemand, ob er mit einem Menschen spricht, sagt der
-Agent immer die Wahrheit. Das ergänzt die Plattform von selbst, auch für Agenten, die eine Rolle
-oder eine Person spielen: Auf Frage geben sie zu, eine KI zu sein. Den Hinweis in der
-**Begrüßung** schreibst du selbst.
+Agent immer die Wahrheit. Schreib das in **Identität** oder **Richtlinien**.
 
 Ein fotorealistischer Avatar wirkt menschlich. Die EU-KI-Verordnung (Artikel 50) verlangt
 allgemein, dass Menschen erfahren, wenn sie mit einem KI-System sprechen. Ob und wie das für

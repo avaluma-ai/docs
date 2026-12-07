@@ -38,10 +38,6 @@ goes to the language model (LLM) with every reply.
     - **Background knowledge:** Uploaded PDFs and imported websites sit at the end of the
       prompt. The agent uses them like its own knowledge, makes up nothing beyond them and never
       mentions documents or file names (see [Knowledge & tools](/en/agents/knowledge-tools)).
-    - **Speaking:** The platform can add general rules for speaking, such as replying without
-      formatting and in short turns. If one of them contradicts your fields, your fields win.
-    - **AI disclosure:** The agent never claims to be human and always confirms that it is an AI
-      when asked. This applies to every agent and cannot be turned off.
   </Step>
   <Step title="The greeting">
     The **Greeting** only applies to the first turn. It is added just before the conversation
@@ -113,8 +109,7 @@ emails or store data. Say so in the prompt, or it will promise these things anyw
 
 Have the agent introduce itself as an AI in the **Greeting**, for example "I'm an AI" or "I'm the
 digital assistant". If someone asks whether they are talking to a human, the agent always tells
-the truth. The platform adds this on its own, also for agents that play a role or a person:
-when asked, they admit to being an AI. The note in the **Greeting** is up to you.
+the truth. Put that in **Identity** or **Guardrails**.
 
 A photorealistic avatar looks human. The EU AI Act (Article 50) generally requires that people
 are told when they interact with an AI system. Whether and how this applies to your use case is
