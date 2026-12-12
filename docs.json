@@ -34,7 +34,8 @@
               "en/agents/advanced",
               "en/agents/knowledge-tools",
               "en/agents/embedding",
-              "en/agents/kiosk"
+              "en/agents/kiosk",
+              "en/agents/conversations"
             ]
           },
           {
@@ -130,7 +131,8 @@
               "de/agents/advanced",
               "de/agents/knowledge-tools",
               "de/agents/embedding",
-              "de/agents/kiosk"
+              "de/agents/kiosk",
+              "de/agents/conversations"
             ]
           },
           {
