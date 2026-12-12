@@ -41,8 +41,16 @@ speech. Every model offered works with your own instant voice clones (voice ID).
 New agents start on **v4 Turbo**. Existing agents keep their model until you
 change it yourself.
 
-Under **Language** you pick the language of the voice. It should match the conversation
-language.
+Under **Language** you pick the language of the voice. New agents start with
+**Automatic**: the voice detects the language of each reply itself and so follows the
+user when they switch languages. Existing agents keep their language until you change
+it yourself.
+
+A fixed language speaks everything in exactly that language, including numbers, dates
+and short replies like "Okay". Use it when conversations always run in one language.
+It is also the better choice for agents with Cognigy: if the Cognigy flow does not
+answer, the agent says a short fallback sentence in German or English, and it needs a
+fixed language for that. With **Automatic** the sentence is English.
 
 ### Voice settings
 
