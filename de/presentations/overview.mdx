@@ -165,6 +165,10 @@ Mit **Textsprache** über dem Text lesen Zuschauer das ganze Gespräch in einer 
 
 Neue Übersetzungen gibt es nur während des Gesprächs und bis zu einem Limit pro Gespräch. Danach bleiben fertige Übersetzungen stehen, alles andere erscheint im Original. Ein Hinweis zeigt, warum nichts mehr übersetzt wird. Nach **Neu verbinden** wird nur noch der neue Text übersetzt. Der Text über der Trennlinie bleibt im Original, außer er war schon übersetzt oder derselbe Satz kommt im neuen Gespräch noch einmal vor. Automatische Übersetzungen können Fehler enthalten.
 
+Mit **Zusammenfassung** über dem Text steht statt des ganzen Vortrags einer Folie eine kurze Zusammenfassung in zwei bis vier Sätzen. Sie erscheint, sobald die Folie fertig vorgetragen ist, bei der letzten Folie einige Sekunden nach dem Ende des Vortrags. Bis dahin steht der ganze Text da. Fragen der Zuschauer und die Antworten des Avatars bleiben vollständig. Sehr kurze Vorträge werden nicht zusammengefasst. **Ganzen Text zeigen** klappt den Vortrag einer Folie auf, **Zusammenfassung zeigen** wieder zu. Ist eine Textsprache gewählt, ist die Zusammenfassung in dieser Sprache. Der Browser merkt sich die Einstellung.
+
+Wie Übersetzungen gibt es neue Zusammenfassungen nur während des Gesprächs und bis zu einem Limit pro Gespräch, das sie mit den Übersetzungen teilen. Nach **Neu verbinden** werden Folien über der Trennlinie nicht mehr zusammengefasst. Automatische Zusammenfassungen können Fehler enthalten.
+
 Lässt sich das Bild einer Folie nicht laden, versucht es die Seite von selbst noch zweimal. Klappt es nicht, erscheint eine Meldung mit **Erneut versuchen** oder **Seite neu laden**. Ein Gespräch läuft dabei weiter, nur das Neuladen der Seite beendet es.
 
 Stockt die Verbindung kurz, stellt die Seite sie von selbst wieder her, und das Gespräch geht normalerweise weiter. Bricht die Verbindung zum Avatar ganz ab, erscheint eine Meldung. Das Mikrofon ist dann aus. Mit **Neu verbinden** startet auf der aktuellen Folie ein neues Gespräch. Der bisherige Text bleibt über der Trennlinie **Neu verbunden** stehen, aber der Avatar weiß nicht mehr, was vorher besprochen wurde.
@@ -175,6 +179,10 @@ Stockt die Verbindung kurz, stellt die Seite sie von selbst wieder her, und das 
 
 <Note>
   Für die Übersetzung schickt Avaluma die Sätze und etwas Text davor aus dem laufenden Gespräch an OpenAI, aber nur, wenn eine Textsprache ausgewählt ist. Das gilt auch für erkannte Beiträge der Zuschauer. Die Übersetzungen speichert Avaluma nicht dauerhaft.
+</Note>
+
+<Note>
+  Für die Zusammenfassung schickt Avaluma den Vortrag der Folie aus dem laufenden Gespräch an OpenAI, aber nur, wenn **Zusammenfassung** eingeschaltet ist. Beiträge der Zuschauer gehören nicht dazu. Die Zusammenfassungen speichert Avaluma nicht dauerhaft.
 </Note>
 
 Eingebettete Videos kündigt der Avatar an, spielt sie ab und fasst sie danach zusammen. Während ein Video läuft, ist das Mikrofon stumm. Fragen Zuschauer, wo im Video etwas erklärt wird, springt der Avatar an die passende Stelle und spielt sie ab. Pfeil links/rechts und Bild auf/ab blättern auch dann, wenn ein eingebettetes Video ausgewählt ist. Im Vollbild des Browsers steuern die Tasten das Video. YouTube- und Vimeo-Videos behalten ihre eigenen Tasten.
