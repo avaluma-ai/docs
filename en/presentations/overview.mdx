@@ -165,6 +165,10 @@ With **Text language** above the text, viewers can read the whole conversation i
 
 New translations are only available during the conversation and up to a limit per conversation. After that, finished translations stay and everything else appears in the original. A message shows why nothing more is translated. After **Reconnect**, only new text is translated. The text above the divider stays in the original unless it was already translated or the same sentence comes up again in the new conversation. Automatic translations can contain mistakes.
 
+With **Summary** above the text, the talk on each slide is replaced by a short summary of two to four sentences. It appears once the slide has been presented, and for the last slide a few seconds after the talk ends. Until then, the full text is shown. Viewers' questions and the avatar's answers stay complete. Very short talks aren't summarized. **Show full text** expands the talk on a slide, **Show summary** collapses it again. If a text language is selected, the summary is in that language. The browser remembers the setting.
+
+Like translations, new summaries are only available during the conversation and up to a limit per conversation, which they share with translations. After **Reconnect**, slides above the divider are no longer summarized. Automatic summaries can contain mistakes.
+
 If a slide's image can't be loaded, the page tries twice more on its own. If that doesn't help, a message with **Try again** or **Reload page** appears. A conversation keeps running, only reloading the page ends it.
 
 If the connection drops briefly, the page restores it automatically, and the conversation usually continues. If the connection to the avatar is lost completely, a message appears. The microphone is then off. **Reconnect** starts a new conversation on the current slide. The previous text stays above the **Reconnected** divider, but the avatar no longer knows what was discussed before.
@@ -175,6 +179,10 @@ If the connection drops briefly, the page restores it automatically, and the con
 
 <Note>
   For the translation, Avaluma sends the sentences and some of the text before them from the current conversation to OpenAI, but only if a text language is selected. This includes what was recognized from viewers. Avaluma doesn't store the translations permanently.
+</Note>
+
+<Note>
+  For the summary, Avaluma sends the talk on the slide from the current conversation to OpenAI, but only if **Summary** is switched on. Viewers' contributions aren't included. Avaluma doesn't store the summaries permanently.
 </Note>
 
 The avatar announces embedded videos, plays them and summarizes them afterwards. While a video plays, the microphone is muted. When viewers ask where something is explained in a video, the avatar jumps to that point and plays it. The left/right arrow keys and Page Up/Down change slides even when an embedded video is selected. In the browser's full-screen view, the keys control the video. YouTube and Vimeo videos keep their own keys.
